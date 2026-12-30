@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-  <title>藏品志 · 轻量级数字藏品系统</title>
+  <title>藏品志 · 海昌博物馆· H5原型</title>
   <style>
     :root {
       --bg: #f6f3ed;
@@ -19,6 +19,9 @@
       --brand-soft: #f8eceb;
       --accent: #27584e;
       --accent-soft: #eaf2f0;
+      --warn-bg: #fdf6e7;
+      --warn-border: #e6cfa0;
+      --warn-ink: #7a520b;
       --radius-sm: 8px;
       --radius: 14px;
       --radius-lg: 18px;
@@ -31,6 +34,10 @@
 
     *, *::before, *::after {
       box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     html {
@@ -132,10 +139,12 @@
     }
 
     .brand-subtitle {
-      font-size: 11px;
+      font-family: var(--font-serif);
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.2;
+      line-height: 1.25;
       margin-top: 2px;
+      letter-spacing: 0.03em;
     }
 
     .header-actions {
@@ -276,6 +285,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Controls Panel */
@@ -355,25 +365,57 @@
       white-space: nowrap;
     }
 
-    .tag-filter-section {
+    .filter-bar {
       margin-top: 12px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
-    }
-
-    .tag-filter-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
       flex-wrap: wrap;
+      gap: 8px 10px;
     }
 
-    .filter-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
+    .category-chips {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .cat-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .filter-divider {
+      color: var(--border-strong);
+      font-size: 16px;
+      line-height: 1;
+      user-select: none;
+      margin: 0 2px;
     }
 
     .logic-switch {
@@ -402,9 +444,19 @@
     }
 
     .tag-chips {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 7px;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .filter-bar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
     }
 
     .tag-chip {
@@ -560,6 +612,19 @@
       backdrop-filter: blur(4px);
     }
 
+    .cat-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(39, 88, 78, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
     .img-count-badge {
       position: absolute;
       bottom: 8px;
@@ -575,7 +640,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
     }
 
@@ -598,10 +663,10 @@
       overflow: hidden;
     }
 
-    .card-author {
-      font-size: 12px;
+    .card-meta-line {
+      font-size: 11px;
       color: var(--muted);
-      margin-top: -4px;
+      line-height: 1.35;
     }
 
     .card-tags {
@@ -662,79 +727,6 @@
       font-size: 13px;
     }
 
-    /* Architecture Note (Footer) */
-    .arch-card {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .arch-card summary {
-      padding: 14px 18px;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--ink-secondary);
-      user-select: none;
-    }
-
-    .arch-card summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .arch-card summary:hover {
-      background: var(--bg);
-    }
-
-    .arch-body {
-      padding: 0 18px 18px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink-secondary);
-    }
-
-    .arch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .arch-box {
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    .arch-box h4 {
-      margin: 0 0 4px;
-      font-size: 13px;
-      color: var(--ink);
-    }
-
-    .arch-box code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      background: var(--surface-warm);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-
-    .arch-box p {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
     /* Modals */
     .modal-backdrop {
       position: fixed;
@@ -773,7 +765,6 @@
       animation: sheetUp 0.2s ease-out;
     }
 
-    /* Key mobile scroll fix: constrain intermediate <form> inside flex modal sheet */
     .modal-sheet > form {
       display: flex;
       flex-direction: column;
@@ -950,6 +941,16 @@
       margin-bottom: 8px;
     }
 
+    .detail-cat-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
     .detail-year-tag {
       display: inline-block;
       padding: 3px 10px;
@@ -979,7 +980,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .detail-tag-btn {
@@ -995,6 +996,35 @@
       border-color: var(--brand);
       color: var(--brand);
       background: var(--brand-soft);
+    }
+
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .spec-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .spec-val {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .detail-section {
@@ -1021,7 +1051,63 @@
       white-space: pre-wrap;
     }
 
-    /* History Timeline */
+    .record-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-item {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .record-main {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .record-date {
+      color: var(--brand);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .record-price {
+      color: var(--brand);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pub-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pub-item {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
     .timeline {
       list-style: none;
       margin: 0;
@@ -1205,6 +1291,41 @@
       font-weight: 500;
     }
 
+    /* Info & Warning Callouts */
+    .callout {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .callout-safe {
+      background: var(--accent-soft);
+      border: 1px solid rgba(39, 88, 78, 0.25);
+      color: var(--accent);
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+    }
+
+    .json-export-box {
+      width: 100%;
+      min-height: 240px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+    }
+
     /* Upload Zone */
     .upload-zone {
       border: 1.5px dashed var(--border-strong);
@@ -1222,6 +1343,23 @@
 
     .upload-zone input[type="file"] {
       display: none;
+    }
+
+    .path-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .path-add-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 12px;
     }
 
     .upload-preview-list {
@@ -1252,6 +1390,7 @@
       font-size: 10px;
       color: var(--muted);
       line-height: 1.3;
+      word-break: break-all;
     }
 
     .upload-remove-btn {
@@ -1345,7 +1484,14 @@
       color: var(--brand);
     }
 
-    /* History Editor Rows */
+    .quick-tag-btn.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Repeatable Editor Rows */
     .history-row {
       display: grid;
       grid-template-columns: 110px 1fr auto;
@@ -1354,11 +1500,42 @@
       margin-bottom: 8px;
     }
 
-    @media (max-width: 520px) {
+    .auction-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 120px auto;
+      gap: 8px;
+      align-items: start;
+      margin-bottom: 8px;
+    }
+
+    .pub-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: start;
+      margin-bottom: 8px;
+    }
+
+    .editor-input {
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 13px;
+      background: var(--surface);
+      width: 100%;
+    }
+
+    @media (max-width: 560px) {
       .history-row {
         grid-template-columns: 1fr auto;
       }
       .history-row .hist-period-input {
+        grid-column: 1 / -1;
+      }
+      .auction-row {
+        grid-template-columns: 1fr 1fr auto;
+      }
+      .auction-row .auc-house-input {
         grid-column: 1 / -1;
       }
     }
@@ -1444,7 +1621,7 @@
         <div class="brand-seal" aria-hidden="true">藏</div>
         <div>
           <h1 class="brand-title">藏品志</h1>
-          <div class="brand-subtitle">轻量级数字藏品系统 · 微信 H5 原型</div>
+          <div class="brand-subtitle">海昌博物馆· H5原型</div>
         </div>
       </div>
 
@@ -1463,68 +1640,42 @@
   <main class="container">
     <div class="admin-banner" id="adminBanner" hidden>
       <div class="admin-banner-text">
-        <span>已进入<strong>管理员模式</strong>：当前可查看 <code>item_private</code>（价格 / 渠道 / 备注），并可新增或编辑图文与上传压缩图片。</span>
+        <span>已进入<strong>管理员模式</strong>：可查看 <code>item_private</code>（内部价格 / 渠道 / 备注），并可编辑图文或导出公开 <code>data.json</code> 上传至 GitHub。</span>
       </div>
       <div class="admin-banner-actions">
+        <button type="button" class="btn btn-accent btn-sm" id="btnExportJson">导出 data.json</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnExitAdmin">退出管理</button>
       </div>
     </div>
 
-    <section class="controls-panel" aria-label="检索与标签筛选">
+    <section class="controls-panel" aria-label="检索与分级筛选">
       <div class="search-row">
         <div class="search-box">
           <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="搜索名称、作者、年份、详细介绍或标签…">
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索名称、类别、年代、尺寸、拍卖纪录、著录或标签…">
           <button type="button" class="search-clear" id="btnClearSearch" hidden aria-label="清空搜索">×</button>
         </div>
-        <div class="result-meta" id="resultCount">共 1 件藏品</div>
+        <div class="result-meta" id="resultCount">共 2 件藏品</div>
       </div>
 
-      <div class="tag-filter-section">
-        <div class="tag-filter-head">
-          <span class="filter-label">分类标签索引（可多选）</span>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <div class="logic-switch" id="logicSwitch" hidden aria-label="多标签筛选模式">
-              <button type="button" class="logic-btn active" data-logic="AND">交集 (同时包含)</button>
-              <button type="button" class="logic-btn" data-logic="OR">并集 (任一匹配)</button>
-            </div>
-            <button type="button" class="clear-filters-btn" id="btnClearFilters" hidden>重置筛选</button>
-          </div>
-        </div>
+      <div class="filter-bar">
+        <div class="category-chips" id="categoryFilterBar"></div>
+        <span class="filter-divider" aria-hidden="true">|</span>
         <div class="tag-chips" id="tagFilterBar"></div>
+        <div class="filter-bar-actions">
+          <div class="logic-switch" id="logicSwitch" hidden aria-label="多标签筛选模式">
+            <button type="button" class="logic-btn active" data-logic="AND">交集 (同时包含)</button>
+            <button type="button" class="logic-btn" data-logic="OR">并集 (任一匹配)</button>
+          </div>
+          <button type="button" class="clear-filters-btn" id="btnClearFilters" hidden>重置筛选</button>
+        </div>
       </div>
     </section>
 
     <section class="collection-grid" id="collectionGrid" aria-label="藏品列表"></section>
-
-    <details class="arch-card">
-      <summary>
-        <span>方案二权限隔离架构说明（Supabase / 腾讯云开发 CloudBase 对接指引）</span>
-        <span style="color:var(--muted);font-size:12px;">展开查看 ▾</span>
-      </summary>
-      <div class="arch-body">
-        <p style="margin:12px 0 0;">
-          本原型在前端演示<strong>公开展示</strong>与<strong>管理员私密字段</strong>的分离交互。正式部署到公网后，切勿只靠前端隐藏价格，应在数据库层按以下三张表 + 行级安全规则（RLS）做物理隔离：
-        </p>
-        <div class="arch-grid">
-          <div class="arch-box">
-            <h4><code>items</code>（公开藏品表）</h4>
-            <p>存储名称、压缩图 URL、年份、作者、详细介绍、历史脉络与分类标签。访客仅可读，白名单管理员可增删改。</p>
-          </div>
-          <div class="arch-box">
-            <h4><code>item_private</code>（私密扩展表）</h4>
-            <p>存储价格、购入渠道、内部备注，通过 <code>item_id</code> 关联主表。访客完全禁止读取，抓包也无法获取。</p>
-          </div>
-          <div class="arch-box">
-            <h4><code>admins</code>（管理员白名单）</h4>
-            <p>关联登录账号 <code>user_id</code>，关闭自由注册，前端仅放置公开的 <code>anon key</code>，绝不暴露超级密钥。</p>
-          </div>
-        </div>
-      </div>
-    </details>
   </main>
 
   <!-- Detail Modal -->
@@ -1549,12 +1700,12 @@
       <form id="loginForm">
         <div class="modal-body">
           <p style="margin:0 0 14px;font-size:13px;color:var(--ink-secondary);">
-            进入管理员模式后可查看内部价格与备注，并可新增、编辑藏品及上传压缩图片。
+            进入管理员模式后可查看内部价格与备注，并可新增、编辑藏品、拍卖纪录、著录、上传图片及导出 <code>data.json</code>。
           </p>
           <div class="field">
             <label for="adminPassInput">演示口令</label>
             <input type="password" id="adminPassInput" placeholder="请输入演示口令" autocomplete="off">
-            <span class="field-hint">原型演示口令：<strong>demo1234</strong>（正式上线请替换为 Supabase Auth 或 CloudBase 登录鉴权）</span>
+            <span class="field-hint">原型演示口令：<strong>demo1234</strong>（公开仓库下仅供演示切换视图，请勿放入真实机密）</span>
             <span class="field-error" id="loginError" hidden></span>
           </div>
         </div>
@@ -1563,6 +1714,31 @@
           <button type="submit" class="btn btn-accent">进入管理员模式</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Export data.json Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="exportModalTitle">导出公开 data.json（用于 GitHub 暂存）</h2>
+        <button type="button" class="icon-btn" data-close="exportModal" aria-label="关闭导出窗">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="callout callout-safe">
+          <strong>安全提示：</strong>导出的 <code>data.json</code> <strong>仅包含公开藏品信息</strong>，已自动排除 <code>item_private</code>（内部价格、购入渠道、内部备注）。将它与 <code>images/</code> 文件夹一起上传到 GitHub 仓库根目录并提交后，页面打开时会自动读取 <code>./data.json</code>。
+        </div>
+        <div class="callout callout-warn" id="exportBase64Warn" hidden>
+          <strong>体积提醒：</strong>检测到当前数据中包含浏览器本地上传的 Base64 图片。为避免 <code>data.json</code> 过大影响微信加载，建议把图片放入仓库 <code>images/</code> 目录，并在编辑藏品时填写相对路径（例如 <code>images/yuwang.jpg</code>）。
+        </div>
+        <textarea id="exportJsonText" class="json-export-box" readonly aria-label="导出的 JSON 内容"></textarea>
+        <div class="field-hint" id="exportStatusHint" style="margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="exportModal">关闭</button>
+        <button type="button" class="btn btn-secondary" id="btnCopyJson">复制 JSON</button>
+        <button type="button" class="btn btn-primary" id="btnDownloadJson">下载 data.json</button>
+      </div>
     </div>
   </div>
 
@@ -1576,12 +1752,16 @@
       <form id="itemForm">
         <div class="modal-body">
           <div class="field" style="margin-bottom:14px;">
-            <label>藏品图片（前端自动 Canvas 压缩为 WebP，适配微信秒开）</label>
+            <label>藏品图片（支持相对路径 / 上传自动压缩）</label>
             <div class="upload-zone" id="uploadZone">
               <input type="file" id="imageFileInput" accept="image/*" multiple>
               <button type="button" class="btn btn-secondary btn-sm" id="btnPickImages">选择 / 拍摄图片</button>
               <div class="field-hint" style="margin-top:6px;">
-                支持多图上传；上传时自动等比缩放至宽度 ≤ 1200px 并压缩为 WebP（浏览器不支持时回退 JPEG），下方实时显示压缩前后体积对比。
+                上传本地图片将自动等比缩放（宽度 ≤ 1200px）并压缩为 WebP；若配合 GitHub <code>data.json</code> 使用，推荐直接填入仓库相对路径。
+              </div>
+              <div class="path-add-row">
+                <input type="text" id="imagePathInput" placeholder="填入相对路径或图片链接，如 images/yuwang.jpg">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnAddImagePath">添加路径</button>
               </div>
               <div class="upload-preview-list" id="uploadPreviewList"></div>
             </div>
@@ -1591,22 +1771,34 @@
           <div class="form-grid two-col">
             <div class="field">
               <label for="fName">藏品名称 *</label>
-              <input type="text" id="fName" placeholder="例如：王琦《落花》瓷板画" required>
+              <input type="text" id="fName" placeholder="例如：王大凡《禹王治水图》" required>
             </div>
             <div class="field">
-              <label for="fYear">创作年份 / 年代</label>
-              <input type="text" id="fYear" placeholder="例如：1931">
+              <label for="fCategory">藏品类别 *</label>
+              <input type="text" id="fCategory" placeholder="例如：陶瓷、罗汉松、黄花梨、紫砂壶" required>
+              <div class="quick-tags-row" id="quickCategoryRow"></div>
+            </div>
+          </div>
+
+          <div class="form-grid two-col" style="margin-top:14px;">
+            <div class="field">
+              <label for="fYear">创作年代 / 年份</label>
+              <input type="text" id="fYear" placeholder="例如：1946 或 年代不详">
+            </div>
+            <div class="field">
+              <label for="fSize">尺寸规格</label>
+              <input type="text" id="fSize" placeholder="例如：约 101×46 cm">
             </div>
           </div>
 
           <div class="form-grid" style="margin-top:14px;">
             <div class="field">
-              <label for="fAuthor">作者 / 窑口 / 类别</label>
-              <input type="text" id="fAuthor" placeholder="例如：王琦（珠山八友）">
+              <label for="fAuthor">作者 / 窑口（选填）</label>
+              <input type="text" id="fAuthor" placeholder="例如：王大凡">
             </div>
 
             <div class="field">
-              <label for="tagInlineInput">分类标签 Tags</label>
+              <label for="tagInlineInput">细分标签 Tags</label>
               <div class="tag-editor-wrap" id="tagEditorWrap">
                 <input type="text" id="tagInlineInput" class="tag-inline-input" placeholder="输入标签后按回车添加">
               </div>
@@ -1615,18 +1807,30 @@
 
             <div class="field">
               <label for="fDesc">详细介绍</label>
-              <textarea id="fDesc" placeholder="输入藏品题识、工艺、诗意背景或艺术特色…"></textarea>
+              <textarea id="fDesc" placeholder="输入藏品题识、钤印、工艺或背景说明…"></textarea>
             </div>
           </div>
 
           <div class="form-section-title">
-            <span>历史脉络 / 传承时间轴</span>
+            <span>拍卖纪录（可选填，可新增）</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnAddAuctionRow" style="margin-left:auto;">+ 添加纪录</button>
+          </div>
+          <div id="auctionEditorList"></div>
+
+          <div class="form-section-title">
+            <span>著录（可选填，可新增）</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnAddPubRow" style="margin-left:auto;">+ 添加著录</button>
+          </div>
+          <div id="pubEditorList"></div>
+
+          <div class="form-section-title">
+            <span>历史脉络 / 传承时间轴（可选填，可新增）</span>
             <button type="button" class="btn btn-secondary btn-sm" id="btnAddHistoryRow" style="margin-left:auto;">+ 添加节点</button>
           </div>
           <div id="historyEditorList"></div>
 
           <div class="form-section-title private">
-            <span>私密档案（仅管理员可见 · 对应 <code>item_private</code> 表）</span>
+            <span>私密档案（仅管理员可见 · 导出 data.json 时自动排除）</span>
           </div>
           <div class="form-grid two-col">
             <div class="field">
@@ -1681,36 +1885,67 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'cangpinzhi_items_v1';
+      const STORAGE_KEY = 'cangpinzhi_items_v3';
       const DEMO_PASSCODE = 'demo1234';
-      const SUGGESTED_TAGS = ['瓷板画', '粉彩', '民国', '珠山八友', '王琦', '人物画', '诗意图', '花鸟', '山水', '青花'];
+      const DEFAULT_CATEGORIES = ['陶瓷', '罗汉松'];
+      const FORM_CATEGORY_SUGGESTIONS = ['陶瓷', '罗汉松', '黄花梨', '紫砂壶'];
+      const SUGGESTED_TAGS = ['王大凡', '瓷板画', '粉彩', '人物画', '海岛', '罗汉松', '盆景', '珠山八友', '山水', '花鸟'];
 
       const INITIAL_ITEMS = [
         {
-          id: 'item-wangqi-luohua-1931',
-          name: '王琦《落花》瓷板画',
-          year: '1931',
-          author: '王琦',
+          id: 'item-wangdafan-yuwang-1946',
+          name: '王大凡《禹王治水图》',
+          category: '陶瓷',
+          year: '1946',
+          author: '王大凡',
+          size: '约 101×46 cm',
           images: [],
-          expectedImageNote: '5c319878680455914df96ccd9fbbcbf4.jpg',
-          description: '“细数落花因坐久、缓寻芳草得归迟”这句诗写于王安石晚年罢相后，隐居在金陵（今南京）钟山（即诗中的“北山”）时期。他远离了朝廷的政治漩涡，过着闲适的田园生活。这首诗正是他当时心境和闲适生活的真实描绘。勾勒出一个摆脱了世俗羁绊、与自然相亲的隐士形象。它表达的是一种物我两忘、安然自适的生活情趣和哲学态度',
-          history: [
+          expectedImageNote: '4b012eb3756ce767a22afd92082d4603.jpg',
+          description: '“禹王治水图。时在丙戌初夏之月黟山樵子大凡王堃画于昌江”，钤印“王堃、大凡”',
+          auctionRecords: [
             {
-              period: '1931 年',
-              note: '创作年份：王琦《落花》瓷板画创作于 1931 年。'
-            },
-            {
-              period: '诗句出处',
-              note: '题诗“细数落花因坐久、缓寻芳草得归迟”出自王安石晚年罢相隐居金陵（今南京）钟山（“北山”）时期作品。'
+              date: '2011年',
+              house: '中国嘉德',
+              price: '成交价RMB920万'
             }
           ],
-          tags: ['瓷板画', '粉彩', '民国', '王琦', '人物画', '诗意图'],
-          createdAt: '1931'
+          publications: [],
+          history: [
+            {
+              period: '1946 年',
+              note: '创作年代：丙戌初夏之月，题款“黟山樵子大凡王堃画于昌江”，钤印“王堃、大凡”。'
+            }
+          ],
+          tags: ['王大凡', '瓷板画', '粉彩', '人物画'],
+          createdAt: '1946'
+        },
+        {
+          id: 'item-haidao-luohansong',
+          name: '海岛罗汉松盆景',
+          category: '罗汉松',
+          year: '年代不详',
+          author: '',
+          size: '待填',
+          images: [],
+          expectedImageNote: 'b5fa042e3f4629c1b973cae60b1fbc8c.jpg',
+          description: '待补充',
+          auctionRecords: [],
+          publications: [
+            { title: '《中国盆景赏石》' }
+          ],
+          history: [],
+          tags: ['海岛', '罗汉松'],
+          createdAt: ''
         }
       ];
 
       const INITIAL_PRIVATE = {
-        'item-wangqi-luohua-1931': {
+        'item-wangdafan-yuwang-1946': {
+          price: '',
+          purchaseSource: '',
+          privateNotes: ''
+        },
+        'item-haidao-luohansong': {
           price: '',
           purchaseSource: '',
           privateNotes: ''
@@ -1722,6 +1957,7 @@
         privateMap: loadPrivateMap(),
         isAdmin: false,
         searchQuery: '',
+        selectedCategory: '',
         selectedTags: [],
         tagLogic: 'AND',
         activeItemId: null,
@@ -1729,6 +1965,8 @@
         editingItemId: null,
         draftImages: [],
         draftTags: [],
+        draftAuctions: [],
+        draftPubs: [],
         draftHistory: []
       };
 
@@ -1761,6 +1999,61 @@
         } catch (e) {}
       }
 
+      // Normalize image items when loaded from external data.json (supports string paths or objects)
+      function normalizeImageList(rawImages) {
+        if (!Array.isArray(rawImages)) return [];
+        return rawImages.map(img => {
+          if (typeof img === 'string') return { src: img.trim() };
+          if (img && typeof img === 'object' && img.src) return img;
+          return null;
+        }).filter(Boolean);
+      }
+
+      // Route A: Auto-load ./data.json from GitHub Pages with cache-busting timestamp
+      async function loadFromDataJson() {
+        try {
+          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+          if (!list || list.length === 0) return;
+          state.items = list.map(item => ({
+            ...item,
+            images: normalizeImageList(item.images),
+            tags: Array.isArray(item.tags) ? item.tags : [],
+            auctionRecords: Array.isArray(item.auctionRecords) ? item.auctionRecords : [],
+            publications: Array.isArray(item.publications) ? item.publications : [],
+            history: Array.isArray(item.history) ? item.history : []
+          }));
+          renderAll();
+        } catch (e) {
+          // Silently fall back to localStorage / INITIAL_ITEMS when running offline or before data.json is uploaded
+        }
+      }
+
+      // Export strictly public items (never privateMap!)
+      function buildPublicExportPayload() {
+        return state.items.map(item => ({
+          id: item.id,
+          name: item.name || '',
+          category: item.category || '',
+          year: item.year || '',
+          author: item.author || '',
+          size: item.size || '',
+          images: (item.images || []).map(img => ({ src: typeof img === 'string' ? img : img.src })),
+          description: item.description || '',
+          auctionRecords: (item.auctionRecords || []).map(a => ({
+            date: a.date || '',
+            house: a.house || '',
+            price: a.price || ''
+          })),
+          publications: (item.publications || []).map(p => ({ title: p.title || '' })),
+          history: (item.history || []).map(h => ({ period: h.period || '', note: h.note || '' })),
+          tags: [...(item.tags || [])],
+          createdAt: item.createdAt || ''
+        }));
+      }
+
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
@@ -1777,10 +2070,30 @@
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
       }
 
-      function getAllTags() {
+      function getAllCategories() {
+        const seen = new Set();
+        const list = [];
+        DEFAULT_CATEGORIES.forEach(c => {
+          seen.add(c);
+          list.push(c);
+        });
+        state.items.forEach(item => {
+          const cat = String(item.category || '').trim();
+          if (cat && !seen.has(cat)) {
+            seen.add(cat);
+            list.push(cat);
+          }
+        });
+        return list;
+      }
+
+      function getTagsForCurrentCategory() {
         const seen = new Set();
         const tags = [];
-        state.items.forEach(item => {
+        const sourceItems = state.selectedCategory
+          ? state.items.filter(i => (i.category || '') === state.selectedCategory)
+          : state.items;
+        sourceItems.forEach(item => {
           (item.tags || []).forEach(t => {
             const clean = String(t).trim();
             if (clean && !seen.has(clean)) {
@@ -1795,15 +2108,25 @@
       function getFilteredItems() {
         const q = state.searchQuery.trim().toLowerCase();
         return state.items.filter(item => {
+          if (state.selectedCategory && (item.category || '') !== state.selectedCategory) {
+            return false;
+          }
+
           if (q) {
             const historyText = (item.history || []).map(h => h.period + ' ' + h.note).join(' ');
+            const auctionText = (item.auctionRecords || []).map(a => `${a.date} ${a.house} ${a.price}`).join(' ');
+            const pubText = (item.publications || []).map(p => p.title).join(' ');
             const haystack = [
               item.name,
+              item.category,
               item.year,
               item.author,
+              item.size,
               item.description,
               (item.tags || []).join(' '),
-              historyText
+              historyText,
+              auctionText,
+              pubText
             ].join(' ').toLowerCase();
             if (!haystack.includes(q)) return false;
           }
@@ -1892,13 +2215,24 @@
         }
       }
 
-      function renderTagBar() {
-        const bar = document.getElementById('tagFilterBar');
+      function renderFilterBars() {
+        const catBar = document.getElementById('categoryFilterBar');
+        const tagBar = document.getElementById('tagFilterBar');
         const logicSwitch = document.getElementById('logicSwitch');
         const clearBtn = document.getElementById('btnClearFilters');
-        const tags = getAllTags();
 
-        const hasFilters = state.selectedTags.length > 0 || state.searchQuery.trim().length > 0;
+        const categories = getAllCategories();
+        let catHtml = `<button type="button" class="cat-chip ${state.selectedCategory === '' ? 'active' : ''}" data-cat="">全部</button>`;
+        categories.forEach(cat => {
+          const active = state.selectedCategory === cat;
+          catHtml += `<button type="button" class="cat-chip ${active ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`;
+        });
+        catBar.innerHTML = catHtml;
+
+        const tags = getTagsForCurrentCategory();
+        state.selectedTags = state.selectedTags.filter(t => tags.includes(t));
+
+        const hasFilters = state.selectedCategory !== '' || state.selectedTags.length > 0 || state.searchQuery.trim().length > 0;
         clearBtn.hidden = !hasFilters;
         logicSwitch.hidden = state.selectedTags.length < 2;
 
@@ -1906,18 +2240,23 @@
           btn.classList.toggle('active', btn.dataset.logic === state.tagLogic);
         });
 
-        let html = `<button type="button" class="tag-chip ${state.selectedTags.length === 0 ? 'active' : ''}" data-tag="__ALL__">全部</button>`;
+        if (tags.length === 0) {
+          tagBar.innerHTML = '';
+          return;
+        }
+
+        let tagHtml = '';
         tags.forEach(tag => {
           const active = state.selectedTags.includes(tag);
-          html += `<button type="button" class="tag-chip ${active ? 'active' : ''}" data-tag="${esc(tag)}">${esc(tag)}</button>`;
+          tagHtml += `<button type="button" class="tag-chip ${active ? 'active' : ''}" data-tag="${esc(tag)}">${esc(tag)}</button>`;
         });
-        bar.innerHTML = html;
+        tagBar.innerHTML = tagHtml;
       }
 
       function renderPlaceholderHTML(item) {
         const note = item.expectedImageNote
-          ? (state.isAdmin ? `点击「编辑」上传原图（${esc(item.expectedImageNote.slice(0, 12))}…）并自动压缩` : '待管理员上传藏品高清图片')
-          : (state.isAdmin ? '点击「编辑」上传图片' : '暂无藏品图片');
+          ? (state.isAdmin ? `点击「编辑」上传原图或填入 images/ 相对路径` : '待管理员上传藏品高清图片')
+          : (state.isAdmin ? '点击「编辑」上传图片或填入相对路径' : '暂无藏品图片');
         return `
           <div class="media-placeholder">
             <div class="media-placeholder-icon" aria-hidden="true">
@@ -1944,7 +2283,7 @@
           grid.innerHTML = `
             <div class="empty-state">
               <h3>未找到匹配的藏品</h3>
-              <p>${state.items.length === 0 ? '当前暂无藏品，请切换至管理员模式录入第一件藏品。' : '请尝试调整搜索关键词或取消部分分类标签筛选。'}</p>
+              <p>${state.items.length === 0 ? '当前暂无藏品，请切换至管理员模式录入第一件藏品。' : '请尝试切换藏品类别、调整搜索关键词或取消部分标签筛选。'}</p>
               ${state.items.length > 0 ? '<button type="button" class="btn btn-secondary btn-sm" id="btnEmptyReset">清空筛选条件</button>' : ''}
             </div>
           `;
@@ -1969,11 +2308,12 @@
                   ? `<img src="${esc(cover.src)}" alt="${esc(item.name)}" loading="lazy">`
                   : renderPlaceholderHTML(item)}
                 ${item.year ? `<span class="year-badge">${esc(item.year)}</span>` : ''}
+                ${item.category ? `<span class="cat-badge">${esc(item.category)}</span>` : ''}
                 ${hasImg && item.images.length > 1 ? `<span class="img-count-badge">${item.images.length} 张</span>` : ''}
               </div>
               <div class="card-body">
                 <h2 class="card-title">${esc(item.name)}</h2>
-                ${item.author ? `<div class="card-author">${esc(item.author)}</div>` : ''}
+                ${item.size ? `<div class="card-meta-line">尺寸：${esc(item.size)}</div>` : ''}
                 ${visibleTags.length > 0 ? `
                   <div class="card-tags">
                     ${visibleTags.map(t => `<span class="mini-tag">${esc(t)}</span>`).join('')}
@@ -1994,16 +2334,17 @@
 
       function renderAll() {
         renderRoleUI();
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
       }
 
       function resetFilters() {
         state.searchQuery = '';
+        state.selectedCategory = '';
         state.selectedTags = [];
         document.getElementById('searchInput').value = '';
         document.getElementById('btnClearSearch').hidden = true;
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
       }
 
@@ -2014,6 +2355,8 @@
         state.activeImageIndex = 0;
         renderDetailContent();
         openModal('detailModal');
+        const body = document.getElementById('detailModalBody');
+        if (body) body.scrollTop = 0;
       }
 
       function renderDetailContent() {
@@ -2026,6 +2369,8 @@
         const hasImages = images.length > 0;
         const currentImg = hasImages ? images[Math.min(state.activeImageIndex, images.length - 1)] : null;
         const priv = state.privateMap[item.id] || {};
+        const auctions = item.auctionRecords || [];
+        const pubs = item.publications || [];
 
         let galleryHtml = '';
         if (hasImages) {
@@ -2059,11 +2404,32 @@
             </div>
             ${state.isAdmin ? `
               <div style="margin-top:10px;text-align:center;">
-                <button type="button" class="btn btn-secondary btn-sm" id="btnQuickUploadFromDetail">上传藏品原图（自动压缩 WebP）</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuickUploadFromDetail">上传图片 / 填入相对路径</button>
               </div>
             ` : ''}
           `;
         }
+
+        const specParts = [];
+        if (item.category) specParts.push(`<div class="spec-item"><span class="spec-label">类别</span><span class="spec-val">${esc(item.category)}</span></div>`);
+        if (item.year) specParts.push(`<div class="spec-item"><span class="spec-label">年代</span><span class="spec-val">${esc(item.year)}</span></div>`);
+        if (item.size) specParts.push(`<div class="spec-item"><span class="spec-label">尺寸</span><span class="spec-val">${esc(item.size)}</span></div>`);
+
+        const auctionHtml = auctions.length > 0
+          ? `<ul class="record-list">${auctions.map(a => `
+              <li class="record-item">
+                <div class="record-main">
+                  ${a.date ? `<span class="record-date">${esc(a.date)}</span>` : ''}
+                  <span>${esc(a.house || '')}</span>
+                </div>
+                ${a.price ? `<span class="record-price">${esc(a.price)}</span>` : ''}
+              </li>
+            `).join('')}</ul>`
+          : `<p class="detail-description" style="color:var(--muted);">暂无拍卖纪录。</p>`;
+
+        const pubHtml = pubs.length > 0
+          ? `<ul class="pub-list">${pubs.map(p => `<li class="pub-item">${esc(p.title)}</li>`).join('')}</ul>`
+          : `<p class="detail-description" style="color:var(--muted);">暂无著录。</p>`;
 
         const historyHtml = (item.history && item.history.length > 0)
           ? `<ul class="timeline">${item.history.map(h => `
@@ -2072,7 +2438,7 @@
                 <div class="timeline-note">${esc(h.note)}</div>
               </li>
             `).join('')}</ul>`
-          : `<p class="detail-description" style="color:var(--muted);">暂无历史记录。</p>`;
+          : `<p class="detail-description" style="color:var(--muted);">暂无历史脉络记录。</p>`;
 
         const privateHtml = state.isAdmin
           ? `
@@ -2099,7 +2465,7 @@
           `
           : `
             <div class="visitor-lock-note">
-              <span>价格、购入渠道与内部备注已隐藏（仅管理员登录后可见）。</span>
+              <span>内部价格、购入渠道与内部备注已隐藏（仅管理员登录后可见）。</span>
               <button type="button" class="btn btn-secondary btn-sm" id="btnDetailToAdmin">管理员登录</button>
             </div>
           `;
@@ -2109,6 +2475,7 @@
             <div>${galleryHtml}</div>
             <div>
               <div class="detail-meta-row">
+                ${item.category ? `<span class="detail-cat-tag">${esc(item.category)}</span>` : ''}
                 ${item.year ? `<span class="detail-year-tag">${esc(item.year)}</span>` : ''}
                 ${item.author ? `<span class="detail-author-tag">${esc(item.author)}</span>` : ''}
               </div>
@@ -2119,15 +2486,33 @@
                 </div>
               ` : ''}
 
+              ${specParts.length > 0 ? `<div class="spec-strip">${specParts.join('')}</div>` : ''}
+
               <div class="detail-section">
                 <h4 class="detail-section-title">详细介绍</h4>
                 <p class="detail-description">${item.description ? esc(item.description) : '暂无详细介绍。'}</p>
               </div>
 
-              <div class="detail-section">
-                <h4 class="detail-section-title">历史脉络</h4>
-                ${historyHtml}
-              </div>
+              ${(auctions.length > 0 || state.isAdmin) ? `
+                <div class="detail-section">
+                  <h4 class="detail-section-title">拍卖纪录</h4>
+                  ${auctionHtml}
+                </div>
+              ` : ''}
+
+              ${(pubs.length > 0 || state.isAdmin) ? `
+                <div class="detail-section">
+                  <h4 class="detail-section-title">著录</h4>
+                  ${pubHtml}
+                </div>
+              ` : ''}
+
+              ${(item.history && item.history.length > 0) ? `
+                <div class="detail-section">
+                  <h4 class="detail-section-title">历史脉络</h4>
+                  ${historyHtml}
+                </div>
+              ` : ''}
 
               ${privateHtml}
             </div>
@@ -2171,9 +2556,10 @@
         body.querySelectorAll('[data-filter-tag]').forEach(btn => {
           btn.addEventListener('click', () => {
             const tag = btn.dataset.filterTag;
+            state.selectedCategory = item.category || '';
             state.selectedTags = [tag];
             closeModal('detailModal');
-            renderTagBar();
+            renderFilterBars();
             renderGrid();
           });
         });
@@ -2228,41 +2614,80 @@
         setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
       }
 
+      function openExportModal() {
+        const payload = buildPublicExportPayload();
+        const jsonText = JSON.stringify(payload, null, 2);
+        const hasBase64 = payload.some(item =>
+          (item.images || []).some(img => String(img.src || '').startsWith('data:'))
+        );
+        document.getElementById('exportJsonText').value = jsonText;
+        document.getElementById('exportBase64Warn').hidden = !hasBase64;
+        document.getElementById('exportStatusHint').textContent = `共导出 ${payload.length} 件公开藏品，不包含任何私密档案字段。`;
+        openModal('exportModal');
+      }
+
+      function renderQuickCategoryChips() {
+        const row = document.getElementById('quickCategoryRow');
+        const inputVal = document.getElementById('fCategory').value.trim();
+        const merged = Array.from(new Set([...getAllCategories(), ...FORM_CATEGORY_SUGGESTIONS]));
+        row.innerHTML = merged.map(c =>
+          `<button type="button" class="quick-tag-btn ${inputVal === c ? 'is-selected' : ''}" data-quick-cat="${esc(c)}">${esc(c)}</button>`
+        ).join('');
+        row.querySelectorAll('[data-quick-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('fCategory').value = btn.dataset.quickCat;
+            renderQuickCategoryChips();
+          });
+        });
+      }
+
       function openItemForm(itemId) {
         state.editingItemId = itemId || null;
         document.getElementById('formError').hidden = true;
         document.getElementById('uploadError').hidden = true;
+        document.getElementById('imagePathInput').value = '';
 
         if (itemId) {
           const item = state.items.find(i => i.id === itemId);
           const priv = state.privateMap[itemId] || {};
           document.getElementById('formModalTitle').textContent = '编辑藏品';
           document.getElementById('fName').value = item.name || '';
+          document.getElementById('fCategory').value = item.category || '';
           document.getElementById('fYear').value = item.year || '';
           document.getElementById('fAuthor').value = item.author || '';
+          document.getElementById('fSize').value = item.size || '';
           document.getElementById('fDesc').value = item.description || '';
           document.getElementById('fPrice').value = priv.price || '';
           document.getElementById('fSource').value = priv.purchaseSource || '';
           document.getElementById('fNotes').value = priv.privateNotes || '';
           state.draftImages = JSON.parse(JSON.stringify(item.images || []));
           state.draftTags = [...(item.tags || [])];
+          state.draftAuctions = JSON.parse(JSON.stringify(item.auctionRecords || []));
+          state.draftPubs = JSON.parse(JSON.stringify(item.publications || []));
           state.draftHistory = JSON.parse(JSON.stringify(item.history || []));
         } else {
           document.getElementById('formModalTitle').textContent = '新增藏品';
           document.getElementById('fName').value = '';
+          document.getElementById('fCategory').value = state.selectedCategory || '';
           document.getElementById('fYear').value = '';
           document.getElementById('fAuthor').value = '';
+          document.getElementById('fSize').value = '';
           document.getElementById('fDesc').value = '';
           document.getElementById('fPrice').value = '';
           document.getElementById('fSource').value = '';
           document.getElementById('fNotes').value = '';
           state.draftImages = [];
           state.draftTags = [];
-          state.draftHistory = [{ period: '', note: '' }];
+          state.draftAuctions = [];
+          state.draftPubs = [];
+          state.draftHistory = [];
         }
 
+        renderQuickCategoryChips();
         renderUploadPreviews();
         renderDraftTags();
+        renderAuctionEditor();
+        renderPubEditor();
         renderHistoryEditor();
         openModal('formModal');
         const formBody = document.querySelector('#formModal .modal-body');
@@ -2275,18 +2700,20 @@
           list.innerHTML = '';
           return;
         }
-        list.innerHTML = state.draftImages.map((img, idx) => `
-          <div class="upload-preview-item">
-            <img src="${esc(img.src)}" alt="">
-            ${idx === 0 ? '<span class="upload-cover-badge">封面</span>' : ''}
-            <button type="button" class="upload-remove-btn" data-remove-img="${idx}" aria-label="移除图片">×</button>
-            <div class="upload-preview-meta">
-              ${img.compressedBytes
-                ? `${esc(formatBytes(img.originalBytes))} → <strong>${esc(formatBytes(img.compressedBytes))}</strong>`
-                : '已上传图片'}
+        list.innerHTML = state.draftImages.map((img, idx) => {
+          const isData = String(img.src || '').startsWith('data:');
+          const metaText = img.compressedBytes
+            ? `${esc(formatBytes(img.originalBytes))} → <strong>${esc(formatBytes(img.compressedBytes))}</strong>`
+            : (isData ? '本地图片 (Base64)' : esc(img.src));
+          return `
+            <div class="upload-preview-item">
+              <img src="${esc(img.src)}" alt="">
+              ${idx === 0 ? '<span class="upload-cover-badge">封面</span>' : ''}
+              <button type="button" class="upload-remove-btn" data-remove-img="${idx}" aria-label="移除图片">×</button>
+              <div class="upload-preview-meta">${metaText}</div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         list.querySelectorAll('[data-remove-img]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2335,6 +2762,64 @@
         if (changed) renderDraftTags();
       }
 
+      function renderAuctionEditor() {
+        const container = document.getElementById('auctionEditorList');
+        if (state.draftAuctions.length === 0) {
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无拍卖纪录，可点击上方「+ 添加纪录」。</div>`;
+          return;
+        }
+        container.innerHTML = state.draftAuctions.map((row, idx) => `
+          <div class="auction-row" data-auc-idx="${idx}">
+            <input type="text" class="editor-input" placeholder="年份(如2011年)" value="${esc(row.date || '')}" data-auc-field="date">
+            <input type="text" class="editor-input auc-house-input" placeholder="拍卖行/专场" value="${esc(row.house || '')}" data-auc-field="house">
+            <input type="text" class="editor-input" placeholder="成交价" value="${esc(row.price || '')}" data-auc-field="price">
+            <button type="button" class="icon-btn" data-remove-auc="${idx}" aria-label="删除此拍卖纪录" style="width:30px;height:30px;font-size:15px;">×</button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-auc-field]').forEach(input => {
+          input.addEventListener('input', () => {
+            const rowIdx = Number(input.closest('.auction-row').dataset.aucIdx);
+            state.draftAuctions[rowIdx][input.dataset.aucField] = input.value;
+          });
+        });
+
+        container.querySelectorAll('[data-remove-auc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.draftAuctions.splice(Number(btn.dataset.removeAuc), 1);
+            renderAuctionEditor();
+          });
+        });
+      }
+
+      function renderPubEditor() {
+        const container = document.getElementById('pubEditorList');
+        if (state.draftPubs.length === 0) {
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无著录，可点击上方「+ 添加著录」。</div>`;
+          return;
+        }
+        container.innerHTML = state.draftPubs.map((row, idx) => `
+          <div class="pub-row" data-pub-idx="${idx}">
+            <input type="text" class="editor-input" placeholder="例如：《中国盆景赏石》" value="${esc(row.title || '')}" data-pub-field="title">
+            <button type="button" class="icon-btn" data-remove-pub="${idx}" aria-label="删除此著录" style="width:30px;height:30px;font-size:15px;">×</button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-pub-field]').forEach(input => {
+          input.addEventListener('input', () => {
+            const rowIdx = Number(input.closest('.pub-row').dataset.pubIdx);
+            state.draftPubs[rowIdx][input.dataset.pubField] = input.value;
+          });
+        });
+
+        container.querySelectorAll('[data-remove-pub]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.draftPubs.splice(Number(btn.dataset.removePub), 1);
+            renderPubEditor();
+          });
+        });
+      }
+
       function renderHistoryEditor() {
         const container = document.getElementById('historyEditorList');
         if (state.draftHistory.length === 0) {
@@ -2343,8 +2828,8 @@
         }
         container.innerHTML = state.draftHistory.map((row, idx) => `
           <div class="history-row" data-hist-idx="${idx}">
-            <input type="text" class="hist-period-input" placeholder="年份/时期" value="${esc(row.period || '')}" data-hist-field="period" style="padding:7px 9px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;">
-            <input type="text" placeholder="历史/传承说明" value="${esc(row.note || '')}" data-hist-field="note" style="padding:7px 9px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;">
+            <input type="text" class="editor-input hist-period-input" placeholder="年份/时期" value="${esc(row.period || '')}" data-hist-field="period">
+            <input type="text" class="editor-input" placeholder="历史/传承说明" value="${esc(row.note || '')}" data-hist-field="note">
             <button type="button" class="icon-btn" data-remove-hist="${idx}" aria-label="删除此节点" style="width:30px;height:30px;font-size:15px;">×</button>
           </div>
         `).join('');
@@ -2364,10 +2849,14 @@
         });
       }
 
+      // Role & Admin Events
       document.getElementById('btnRoleToggle').addEventListener('click', () => {
         if (state.isAdmin) {
           state.isAdmin = false;
           renderAll();
+          if (document.getElementById('detailModal').classList.contains('open')) {
+            renderDetailContent();
+          }
         } else {
           openLoginModal();
         }
@@ -2376,9 +2865,52 @@
       document.getElementById('btnExitAdmin').addEventListener('click', () => {
         state.isAdmin = false;
         renderAll();
+        if (document.getElementById('detailModal').classList.contains('open')) {
+          renderDetailContent();
+        }
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', openExportModal);
+
+      document.getElementById('btnCopyJson').addEventListener('click', async () => {
+        const textarea = document.getElementById('exportJsonText');
+        const hint = document.getElementById('exportStatusHint');
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(textarea.value);
+          } else {
+            textarea.select();
+            document.execCommand('copy');
+          }
+          hint.textContent = '已复制公开 data.json 内容，可直接粘贴到 GitHub 仓库的 data.json 文件中。';
+        } catch (e) {
+          textarea.select();
+          hint.textContent = '请手动长按或按 Ctrl+C 复制文本框内的 JSON 内容。';
+        }
+      });
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const text = document.getElementById('exportJsonText').value;
+        const hint = document.getElementById('exportStatusHint');
+        try {
+          const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'data.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          hint.textContent = '已触发 data.json 下载（若在预览沙箱中无效，请使用「复制 JSON」按钮或在下载后的独立页面中使用）。';
+        } catch (e) {
+          hint.textContent = '当前环境不支持直接下载，请使用「复制 JSON」按钮。';
+        }
       });
 
       document.getElementById('btnAddTop').addEventListener('click', () => openItemForm(null));
+
+      document.getElementById('fCategory').addEventListener('input', renderQuickCategoryChips);
 
       document.getElementById('loginForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -2402,16 +2934,28 @@
       searchInput.addEventListener('input', () => {
         state.searchQuery = searchInput.value;
         clearSearchBtn.hidden = !state.searchQuery;
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
       });
       clearSearchBtn.addEventListener('click', () => {
         searchInput.value = '';
         state.searchQuery = '';
         clearSearchBtn.hidden = true;
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
         searchInput.focus();
+      });
+
+      document.getElementById('categoryFilterBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.cat-chip');
+        if (!chip) return;
+        const cat = chip.dataset.cat;
+        if (state.selectedCategory !== cat) {
+          state.selectedCategory = cat;
+          state.selectedTags = [];
+        }
+        renderFilterBars();
+        renderGrid();
       });
 
       document.getElementById('tagFilterBar').addEventListener('click', (e) => {
@@ -2425,7 +2969,7 @@
           if (idx >= 0) state.selectedTags.splice(idx, 1);
           else state.selectedTags.push(tag);
         }
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
       });
 
@@ -2433,7 +2977,7 @@
         const btn = e.target.closest('.logic-btn');
         if (!btn) return;
         state.tagLogic = btn.dataset.logic;
-        renderTagBar();
+        renderFilterBars();
         renderGrid();
       });
 
@@ -2453,9 +2997,14 @@
         }
       });
 
-      document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      // Delegated close handler (works for both static & dynamically rendered [data-close] buttons)
+      document.addEventListener('click', (e) => {
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.close);
+        }
       });
+
       document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
         backdrop.addEventListener('click', (e) => {
           if (e.target === backdrop) closeModal(backdrop.id);
@@ -2470,8 +3019,31 @@
         e.currentTarget.classList.toggle('zoomed');
       });
 
+      // Image upload & relative path events
       document.getElementById('btnPickImages').addEventListener('click', () => {
         document.getElementById('imageFileInput').click();
+      });
+
+      document.getElementById('btnAddImagePath').addEventListener('click', () => {
+        const input = document.getElementById('imagePathInput');
+        const path = input.value.trim();
+        const err = document.getElementById('uploadError');
+        if (!path) {
+          err.textContent = '请输入相对路径（如 images/yuwang.jpg）或图片链接';
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        state.draftImages.push({ src: path });
+        input.value = '';
+        renderUploadPreviews();
+      });
+
+      document.getElementById('imagePathInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btnAddImagePath').click();
+        }
       });
 
       document.getElementById('imageFileInput').addEventListener('change', async (e) => {
@@ -2515,6 +3087,16 @@
         }
       });
 
+      document.getElementById('btnAddAuctionRow').addEventListener('click', () => {
+        state.draftAuctions.push({ date: '', house: '', price: '' });
+        renderAuctionEditor();
+      });
+
+      document.getElementById('btnAddPubRow').addEventListener('click', () => {
+        state.draftPubs.push({ title: '' });
+        renderPubEditor();
+      });
+
       document.getElementById('btnAddHistoryRow').addEventListener('click', () => {
         state.draftHistory.push({ period: '', note: '' });
         renderHistoryEditor();
@@ -2523,9 +3105,15 @@
       document.getElementById('itemForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('fName').value.trim();
+        const category = document.getElementById('fCategory').value.trim();
         const err = document.getElementById('formError');
         if (!name) {
           err.textContent = '请填写藏品名称';
+          err.hidden = false;
+          return;
+        }
+        if (!category) {
+          err.textContent = '请填写或选择藏品类别';
           err.hidden = false;
           return;
         }
@@ -2537,18 +3125,32 @@
           document.getElementById('tagInlineInput').value = '';
         }
 
+        const cleanedAuctions = state.draftAuctions
+          .map(a => ({ date: (a.date || '').trim(), house: (a.house || '').trim(), price: (a.price || '').trim() }))
+          .filter(a => a.date || a.house || a.price);
+
+        const cleanedPubs = state.draftPubs
+          .map(p => ({ title: (p.title || '').trim() }))
+          .filter(p => p.title);
+
         const cleanedHistory = state.draftHistory
           .map(h => ({ period: (h.period || '').trim(), note: (h.note || '').trim() }))
           .filter(h => h.period || h.note);
 
         const id = state.editingItemId || ('item-' + Date.now());
+        const existingItem = state.editingItemId ? state.items.find(i => i.id === state.editingItemId) : null;
         const itemData = {
           id,
           name,
+          category,
           year: document.getElementById('fYear').value.trim(),
           author: document.getElementById('fAuthor').value.trim(),
+          size: document.getElementById('fSize').value.trim(),
           images: state.draftImages,
+          expectedImageNote: (state.draftImages.length === 0 && existingItem && existingItem.expectedImageNote) ? existingItem.expectedImageNote : '',
           description: document.getElementById('fDesc').value.trim(),
+          auctionRecords: cleanedAuctions,
+          publications: cleanedPubs,
           history: cleanedHistory,
           tags: [...state.draftTags],
           createdAt: document.getElementById('fYear').value.trim() || new Date().toISOString().slice(0, 10)
@@ -2591,7 +3193,7 @@
           closeLightbox();
           return;
         }
-        const openModals = ['confirmModal', 'formModal', 'loginModal', 'detailModal'];
+        const openModals = ['confirmModal', 'exportModal', 'formModal', 'loginModal', 'detailModal'];
         for (const id of openModals) {
           if (document.getElementById(id).classList.contains('open')) {
             closeModal(id);
@@ -2601,6 +3203,7 @@
       });
 
       renderAll();
+      loadFromDataJson();
     })();
   </script>
 </body>
