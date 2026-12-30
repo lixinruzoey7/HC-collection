@@ -19,8 +19,6 @@
       --brand-soft: #f8eceb;
       --accent: #27584e;
       --accent-soft: #eaf2f0;
-      --warning: #8a5a14;
-      --warning-soft: #fdf5e7;
       --radius-sm: 8px;
       --radius: 14px;
       --radius-lg: 18px;
@@ -29,13 +27,6 @@
       --shadow-lg: 0 18px 48px rgba(24, 21, 17, 0.18);
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
       --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
-      --space-1: 4px;
-      --space-2: 8px;
-      --space-3: 12px;
-      --space-4: 16px;
-      --space-5: 20px;
-      --space-6: 24px;
-      --space-8: 32px;
     }
 
     *, *::before, *::after {
@@ -249,17 +240,6 @@
 
     .btn-danger-outline:hover {
       background: var(--brand-soft);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--muted);
-      border-color: transparent;
-    }
-
-    .btn-ghost:hover {
-      background: var(--surface-warm);
-      color: var(--ink);
     }
 
     /* Main Layout */
@@ -783,6 +763,7 @@
       width: 100%;
       max-width: 880px;
       max-height: 92vh;
+      max-height: 92dvh;
       background: var(--surface);
       border-radius: 18px 18px 0 0;
       box-shadow: var(--shadow-lg);
@@ -790,6 +771,15 @@
       flex-direction: column;
       overflow: hidden;
       animation: sheetUp 0.2s ease-out;
+    }
+
+    /* Key mobile scroll fix: constrain intermediate <form> inside flex modal sheet */
+    .modal-sheet > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .modal-sheet.narrow {
@@ -846,12 +836,15 @@
     .modal-body {
       padding: 18px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
     }
 
     .modal-footer {
       padding: 12px 18px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       background: var(--bg);
       display: flex;
@@ -1692,8 +1685,6 @@
       const DEMO_PASSCODE = 'demo1234';
       const SUGGESTED_TAGS = ['瓷板画', '粉彩', '民国', '珠山八友', '王琦', '人物画', '诗意图', '花鸟', '山水', '青花'];
 
-      // Initial real collection record provided by the user.
-      // Private fields (price / purchaseSource / privateNotes) are intentionally left empty (never fabricated).
       const INITIAL_ITEMS = [
         {
           id: 'item-wangqi-luohua-1931',
@@ -1718,7 +1709,6 @@
         }
       ];
 
-      // Separate in-memory private table mirroring `item_private` in Supabase/CloudBase
       const INITIAL_PRIVATE = {
         'item-wangqi-luohua-1931': {
           price: '',
@@ -1727,14 +1717,13 @@
         }
       };
 
-      // State
       let state = {
         items: loadItems(),
         privateMap: loadPrivateMap(),
         isAdmin: false,
         searchQuery: '',
         selectedTags: [],
-        tagLogic: 'AND', // 'AND' | 'OR'
+        tagLogic: 'AND',
         activeItemId: null,
         activeImageIndex: 0,
         editingItemId: null,
@@ -1743,7 +1732,6 @@
         draftHistory: []
       };
 
-      // Persistence helpers (best-effort; wrapped in try/catch for sandboxed iframes)
       function loadItems() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY + '_public');
@@ -1770,12 +1758,9 @@
         try {
           localStorage.setItem(STORAGE_KEY + '_public', JSON.stringify(state.items));
           localStorage.setItem(STORAGE_KEY + '_private', JSON.stringify(state.privateMap));
-        } catch (e) {
-          // Ignore quota or sandbox restrictions
-        }
+        } catch (e) {}
       }
 
-      // Utility helpers
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;')
@@ -1834,7 +1819,6 @@
         });
       }
 
-      // Image compression via HTML5 Canvas (WebP with JPEG fallback)
       function compressImageFile(file, maxWidth = 1200, quality = 0.78) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1878,7 +1862,6 @@
         });
       }
 
-      // Modal management
       function openModal(id) {
         document.getElementById(id).classList.add('open');
         document.body.style.overflow = 'hidden';
@@ -1890,7 +1873,6 @@
         if (!anyOpen) document.body.style.overflow = '';
       }
 
-      // Rendering
       function renderRoleUI() {
         const pill = document.getElementById('btnRoleToggle');
         const label = document.getElementById('roleLabel');
@@ -1932,7 +1914,7 @@
         bar.innerHTML = html;
       }
 
-      function renderPlaceholderHTML(item, compact) {
+      function renderPlaceholderHTML(item) {
         const note = item.expectedImageNote
           ? (state.isAdmin ? `点击「编辑」上传原图（${esc(item.expectedImageNote.slice(0, 12))}…）并自动压缩` : '待管理员上传藏品高清图片')
           : (state.isAdmin ? '点击「编辑」上传图片' : '暂无藏品图片');
@@ -1985,7 +1967,7 @@
               <div class="card-media">
                 ${cover
                   ? `<img src="${esc(cover.src)}" alt="${esc(item.name)}" loading="lazy">`
-                  : renderPlaceholderHTML(item, true)}
+                  : renderPlaceholderHTML(item)}
                 ${item.year ? `<span class="year-badge">${esc(item.year)}</span>` : ''}
                 ${hasImg && item.images.length > 1 ? `<span class="img-count-badge">${item.images.length} 张</span>` : ''}
               </div>
@@ -2025,7 +2007,6 @@
         renderGrid();
       }
 
-      // Detail Modal
       function openDetail(itemId) {
         const item = state.items.find(i => i.id === itemId);
         if (!item) return;
@@ -2074,7 +2055,7 @@
         } else {
           galleryHtml = `
             <div class="gallery-stage">
-              ${renderPlaceholderHTML(item, false)}
+              ${renderPlaceholderHTML(item)}
             </div>
             ${state.isAdmin ? `
               <div style="margin-top:10px;text-align:center;">
@@ -2163,7 +2144,6 @@
           footer.innerHTML = `<button type="button" class="btn btn-secondary" data-close="detailModal">关闭</button>`;
         }
 
-        // Bind detail interactions
         const mainImg = document.getElementById('detailMainImg');
         if (mainImg) {
           mainImg.addEventListener('click', () => openLightbox(currentImg.src));
@@ -2200,9 +2180,7 @@
 
         const detailToAdmin = document.getElementById('btnDetailToAdmin');
         if (detailToAdmin) {
-          detailToAdmin.addEventListener('click', () => {
-            openLoginModal();
-          });
+          detailToAdmin.addEventListener('click', () => openLoginModal());
         }
         const quickUpload = document.getElementById('btnQuickUploadFromDetail');
         if (quickUpload) {
@@ -2227,7 +2205,6 @@
         }
       }
 
-      // Lightbox
       function openLightbox(src) {
         const img = document.getElementById('lightboxImg');
         img.src = src;
@@ -2242,7 +2219,6 @@
         if (!anyOpen) document.body.style.overflow = '';
       }
 
-      // Admin Login
       function openLoginModal() {
         document.getElementById('adminPassInput').value = '';
         const err = document.getElementById('loginError');
@@ -2252,7 +2228,6 @@
         setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
       }
 
-      // Add / Edit Form
       function openItemForm(itemId) {
         state.editingItemId = itemId || null;
         document.getElementById('formError').hidden = true;
@@ -2290,6 +2265,8 @@
         renderDraftTags();
         renderHistoryEditor();
         openModal('formModal');
+        const formBody = document.querySelector('#formModal .modal-body');
+        if (formBody) formBody.scrollTop = 0;
       }
 
       function renderUploadPreviews() {
@@ -2387,7 +2364,6 @@
         });
       }
 
-      // Event Wiring
       document.getElementById('btnRoleToggle').addEventListener('click', () => {
         if (state.isAdmin) {
           state.isAdmin = false;
@@ -2421,7 +2397,6 @@
         }
       });
 
-      // Search & Filter Events
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('btnClearSearch');
       searchInput.addEventListener('input', () => {
@@ -2464,7 +2439,6 @@
 
       document.getElementById('btnClearFilters').addEventListener('click', resetFilters);
 
-      // Card Click / Keyboard
       document.getElementById('collectionGrid').addEventListener('click', (e) => {
         const card = e.target.closest('.item-card');
         if (!card) return;
@@ -2479,7 +2453,6 @@
         }
       });
 
-      // Modal Close Buttons & Backdrop
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
@@ -2489,7 +2462,6 @@
         });
       });
 
-      // Lightbox Events
       document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
       document.getElementById('lightbox').addEventListener('click', (e) => {
         if (e.target.id === 'lightbox') closeLightbox();
@@ -2498,7 +2470,6 @@
         e.currentTarget.classList.toggle('zoomed');
       });
 
-      // Image Upload & Compression
       document.getElementById('btnPickImages').addEventListener('click', () => {
         document.getElementById('imageFileInput').click();
       });
@@ -2530,7 +2501,6 @@
         }
       });
 
-      // Tag Inline Input
       document.getElementById('tagInlineInput').addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ',') {
           e.preventDefault();
@@ -2545,13 +2515,11 @@
         }
       });
 
-      // History Add Row
       document.getElementById('btnAddHistoryRow').addEventListener('click', () => {
         state.draftHistory.push({ period: '', note: '' });
         renderHistoryEditor();
       });
 
-      // Save Form
       document.getElementById('itemForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('fName').value.trim();
@@ -2563,7 +2531,6 @@
         }
         err.hidden = true;
 
-        // Flush pending tag text if user didn't press Enter
         const pendingTag = document.getElementById('tagInlineInput').value.trim();
         if (pendingTag) {
           addDraftTag(pendingTag);
@@ -2607,7 +2574,6 @@
         openDetail(id);
       });
 
-      // Confirm Delete
       document.getElementById('btnConfirmDelete').addEventListener('click', () => {
         if (!state.activeItemId) return;
         state.items = state.items.filter(i => i.id !== state.activeItemId);
@@ -2619,7 +2585,6 @@
         renderAll();
       });
 
-      // ESC key support
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (document.getElementById('lightbox').classList.contains('open')) {
@@ -2635,7 +2600,6 @@
         }
       });
 
-      // Initial render
       renderAll();
     })();
   </script>
