@@ -1,0 +1,2643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>藏品志 · 轻量级数字藏品系统</title>
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-warm: #efeae0;
+      --border: #e2dbce;
+      --border-strong: #cfc5b4;
+      --ink: #1f1d1a;
+      --ink-secondary: #4a453e;
+      --muted: #756e63;
+      --brand: #8f2d27;
+      --brand-hover: #74221d;
+      --brand-soft: #f8eceb;
+      --accent: #27584e;
+      --accent-soft: #eaf2f0;
+      --warning: #8a5a14;
+      --warning-soft: #fdf5e7;
+      --radius-sm: 8px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.05);
+      --shadow: 0 4px 16px rgba(31, 29, 26, 0.07), 0 1px 3px rgba(31, 29, 26, 0.04);
+      --shadow-lg: 0 18px 48px rgba(24, 21, 17, 0.18);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 237, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 6px rgba(143, 45, 39, 0.22);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .role-pill:hover {
+      border-color: var(--ink-secondary);
+    }
+
+    .role-pill.is-admin {
+      background: var(--accent-soft);
+      border-color: rgba(39, 88, 78, 0.32);
+      color: var(--accent);
+    }
+
+    .role-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+
+    .role-pill.is-admin .role-dot {
+      background: var(--accent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #1d453d;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-warm);
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      color: var(--brand);
+      border-color: rgba(143, 45, 39, 0.35);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--brand-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border-color: transparent;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    /* Admin Status Strip */
+    .admin-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid rgba(39, 88, 78, 0.22);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .admin-banner-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 260px;
+    }
+
+    .admin-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Controls Panel */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      font-size: 14px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--brand);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    .result-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .tag-filter-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag-filter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .logic-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      background: var(--surface-warm);
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .logic-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .logic-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tag-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+
+    .tag-chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .tag-chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .clear-filters-btn {
+      border: none;
+      background: transparent;
+      color: var(--brand);
+      font-size: 12px;
+      padding: 2px 6px;
+      text-decoration: underline;
+    }
+
+    /* Collection Grid */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .collection-grid {
+        grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+        gap: 18px;
+      }
+      .header-inner {
+        padding: 14px 24px;
+      }
+      .container {
+        padding: 24px 24px 56px;
+      }
+      .controls-panel {
+        padding: 18px 20px;
+      }
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+
+    .item-card:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface-warm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      background: linear-gradient(180deg, #f3efe7 0%, #eae3d5 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-placeholder-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      margin-bottom: 10px;
+    }
+
+    .media-placeholder-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+
+    .media-placeholder-hint {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 170px;
+    }
+
+    .year-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(31, 29, 26, 0.76);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(4px);
+    }
+
+    .img-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(31, 29, 26, 0.68);
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    @media (min-width: 680px) {
+      .card-body {
+        padding: 14px 16px 16px;
+      }
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-author {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -4px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+
+    .mini-tag {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .card-private-bar {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px dashed rgba(39, 88, 78, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .card-private-val {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-size: 17px;
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 13px;
+    }
+
+    /* Architecture Note (Footer) */
+    .arch-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .arch-card summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .arch-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .arch-card summary:hover {
+      background: var(--bg);
+    }
+
+    .arch-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .arch-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .arch-box h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .arch-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background: var(--surface-warm);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .arch-box p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 21, 17, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 720px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 880px;
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: sheetUp 0.2s ease-out;
+    }
+
+    .modal-sheet.narrow {
+      max-width: 440px;
+    }
+
+    @media (min-width: 720px) {
+      .modal-sheet {
+        border-radius: 18px;
+      }
+    }
+
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-warm);
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    /* Detail View Layout */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .detail-layout {
+        grid-template-columns: minmax(260px, 340px) 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+    .gallery-stage {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: var(--surface-warm);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f2ede3;
+      cursor: zoom-in;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(31, 29, 26, 0.56);
+      color: #fff;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .gallery-nav:hover {
+      background: rgba(31, 29, 26, 0.78);
+    }
+
+    .gallery-nav.prev { left: 8px; }
+    .gallery-nav.next { right: 8px; }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .gallery-thumb {
+      width: 52px;
+      height: 68px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      background: var(--surface-warm);
+      flex-shrink: 0;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--brand);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .detail-year-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-author-tag {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .detail-heading {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .detail-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .detail-tag-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .detail-tag-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .detail-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-section-title {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .detail-description {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      white-space: pre-wrap;
+    }
+
+    /* History Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      padding-bottom: 12px;
+      border-left: 2px solid var(--border);
+      margin-left: 5px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+      border-left-color: transparent;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--brand);
+    }
+
+    .timeline-period {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 2px;
+    }
+
+    .timeline-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    /* Private Admin Box */
+    .private-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid rgba(39, 88, 78, 0.28);
+    }
+
+    .private-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .private-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .private-table-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(39, 88, 78, 0.2);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .private-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .private-field {
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 8px;
+      padding: 9px 11px;
+      border: 1px solid rgba(39, 88, 78, 0.14);
+    }
+
+    .private-field-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .private-field-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .private-field-val.is-empty {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .visitor-lock-note {
+      margin-top: 18px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .field input[type="text"],
+    .field input[type="password"],
+    .field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 500;
+    }
+
+    /* Upload Zone */
+    .upload-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 16px;
+      text-align: center;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .upload-zone input[type="file"] {
+      display: none;
+    }
+
+    .upload-preview-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .upload-preview-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .upload-preview-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+
+    .upload-preview-meta {
+      padding: 5px 6px;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .upload-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(31, 29, 26, 0.72);
+      color: #fff;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .upload-cover-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Tag Editor */
+    .tag-editor-wrap {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .editable-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .editable-tag button {
+      border: none;
+      background: transparent;
+      color: var(--brand);
+      padding: 0;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .tag-inline-input {
+      border: none !important;
+      outline: none !important;
+      padding: 4px 6px !important;
+      min-width: 120px;
+      flex: 1;
+      font-size: 13px;
+      background: transparent !important;
+    }
+
+    .quick-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .quick-tag-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .quick-tag-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* History Editor Rows */
+    .history-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 8px;
+      align-items: start;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .history-row {
+        grid-template-columns: 1fr auto;
+      }
+      .history-row .hist-period-input {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Divider */
+    .form-section-title {
+      margin: 18px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-section-title.private {
+      color: var(--accent);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 14, 12, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .lightbox img.zoomed {
+      transform: scale(1.85);
+      cursor: zoom-out;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(31, 29, 26, 0.65);
+      color: #fff;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .lightbox-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-seal" aria-hidden="true">藏</div>
+        <div>
+          <h1 class="brand-title">藏品志</h1>
+          <div class="brand-subtitle">轻量级数字藏品系统 · 微信 H5 原型</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddTop" hidden>
+          + 新增藏品
+        </button>
+        <button type="button" class="role-pill" id="btnRoleToggle" aria-label="切换访客或管理员模式">
+          <span class="role-dot" aria-hidden="true"></span>
+          <span id="roleLabel">访客模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="admin-banner" id="adminBanner" hidden>
+      <div class="admin-banner-text">
+        <span>已进入<strong>管理员模式</strong>：当前可查看 <code>item_private</code>（价格 / 渠道 / 备注），并可新增或编辑图文与上传压缩图片。</span>
+      </div>
+      <div class="admin-banner-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnExitAdmin">退出管理</button>
+      </div>
+    </div>
+
+    <section class="controls-panel" aria-label="检索与标签筛选">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索名称、作者、年份、详细介绍或标签…">
+          <button type="button" class="search-clear" id="btnClearSearch" hidden aria-label="清空搜索">×</button>
+        </div>
+        <div class="result-meta" id="resultCount">共 1 件藏品</div>
+      </div>
+
+      <div class="tag-filter-section">
+        <div class="tag-filter-head">
+          <span class="filter-label">分类标签索引（可多选）</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="logic-switch" id="logicSwitch" hidden aria-label="多标签筛选模式">
+              <button type="button" class="logic-btn active" data-logic="AND">交集 (同时包含)</button>
+              <button type="button" class="logic-btn" data-logic="OR">并集 (任一匹配)</button>
+            </div>
+            <button type="button" class="clear-filters-btn" id="btnClearFilters" hidden>重置筛选</button>
+          </div>
+        </div>
+        <div class="tag-chips" id="tagFilterBar"></div>
+      </div>
+    </section>
+
+    <section class="collection-grid" id="collectionGrid" aria-label="藏品列表"></section>
+
+    <details class="arch-card">
+      <summary>
+        <span>方案二权限隔离架构说明（Supabase / 腾讯云开发 CloudBase 对接指引）</span>
+        <span style="color:var(--muted);font-size:12px;">展开查看 ▾</span>
+      </summary>
+      <div class="arch-body">
+        <p style="margin:12px 0 0;">
+          本原型在前端演示<strong>公开展示</strong>与<strong>管理员私密字段</strong>的分离交互。正式部署到公网后，切勿只靠前端隐藏价格，应在数据库层按以下三张表 + 行级安全规则（RLS）做物理隔离：
+        </p>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <h4><code>items</code>（公开藏品表）</h4>
+            <p>存储名称、压缩图 URL、年份、作者、详细介绍、历史脉络与分类标签。访客仅可读，白名单管理员可增删改。</p>
+          </div>
+          <div class="arch-box">
+            <h4><code>item_private</code>（私密扩展表）</h4>
+            <p>存储价格、购入渠道、内部备注，通过 <code>item_id</code> 关联主表。访客完全禁止读取，抓包也无法获取。</p>
+          </div>
+          <div class="arch-box">
+            <h4><code>admins</code>（管理员白名单）</h4>
+            <p>关联登录账号 <code>user_id</code>，关闭自由注册，前端仅放置公开的 <code>anon key</code>，绝不暴露超级密钥。</p>
+          </div>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailModalTitle">藏品详情</h2>
+        <button type="button" class="icon-btn" data-close="detailModal" aria-label="关闭详情">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+      <div class="modal-footer" id="detailModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-header">
+        <h2 class="modal-title" id="loginModalTitle">管理员验证（原型演示）</h2>
+        <button type="button" class="icon-btn" data-close="loginModal" aria-label="关闭登录窗">×</button>
+      </div>
+      <form id="loginForm">
+        <div class="modal-body">
+          <p style="margin:0 0 14px;font-size:13px;color:var(--ink-secondary);">
+            进入管理员模式后可查看内部价格与备注，并可新增、编辑藏品及上传压缩图片。
+          </p>
+          <div class="field">
+            <label for="adminPassInput">演示口令</label>
+            <input type="password" id="adminPassInput" placeholder="请输入演示口令" autocomplete="off">
+            <span class="field-hint">原型演示口令：<strong>demo1234</strong>（正式上线请替换为 Supabase Auth 或 CloudBase 登录鉴权）</span>
+            <span class="field-error" id="loginError" hidden></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="loginModal">取消</button>
+          <button type="submit" class="btn btn-accent">进入管理员模式</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Form Modal -->
+  <div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 class="modal-title" id="formModalTitle">新增藏品</h2>
+        <button type="button" class="icon-btn" data-close="formModal" aria-label="关闭编辑">×</button>
+      </div>
+      <form id="itemForm">
+        <div class="modal-body">
+          <div class="field" style="margin-bottom:14px;">
+            <label>藏品图片（前端自动 Canvas 压缩为 WebP，适配微信秒开）</label>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="imageFileInput" accept="image/*" multiple>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnPickImages">选择 / 拍摄图片</button>
+              <div class="field-hint" style="margin-top:6px;">
+                支持多图上传；上传时自动等比缩放至宽度 ≤ 1200px 并压缩为 WebP（浏览器不支持时回退 JPEG），下方实时显示压缩前后体积对比。
+              </div>
+              <div class="upload-preview-list" id="uploadPreviewList"></div>
+            </div>
+            <span class="field-error" id="uploadError" hidden></span>
+          </div>
+
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="fName">藏品名称 *</label>
+              <input type="text" id="fName" placeholder="例如：王琦《落花》瓷板画" required>
+            </div>
+            <div class="field">
+              <label for="fYear">创作年份 / 年代</label>
+              <input type="text" id="fYear" placeholder="例如：1931">
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:14px;">
+            <div class="field">
+              <label for="fAuthor">作者 / 窑口 / 类别</label>
+              <input type="text" id="fAuthor" placeholder="例如：王琦（珠山八友）">
+            </div>
+
+            <div class="field">
+              <label for="tagInlineInput">分类标签 Tags</label>
+              <div class="tag-editor-wrap" id="tagEditorWrap">
+                <input type="text" id="tagInlineInput" class="tag-inline-input" placeholder="输入标签后按回车添加">
+              </div>
+              <div class="quick-tags-row" id="quickTagsRow"></div>
+            </div>
+
+            <div class="field">
+              <label for="fDesc">详细介绍</label>
+              <textarea id="fDesc" placeholder="输入藏品题识、工艺、诗意背景或艺术特色…"></textarea>
+            </div>
+          </div>
+
+          <div class="form-section-title">
+            <span>历史脉络 / 传承时间轴</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnAddHistoryRow" style="margin-left:auto;">+ 添加节点</button>
+          </div>
+          <div id="historyEditorList"></div>
+
+          <div class="form-section-title private">
+            <span>私密档案（仅管理员可见 · 对应 <code>item_private</code> 表）</span>
+          </div>
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="fPrice">内部估价 / 购入价</label>
+              <input type="text" id="fPrice" placeholder="仅管理员可见，例如：¥ —">
+            </div>
+            <div class="field">
+              <label for="fSource">购入来源 / 渠道</label>
+              <input type="text" id="fSource" placeholder="仅管理员可见，留空表示未录入">
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label for="fNotes">内部备注</label>
+            <textarea id="fNotes" style="min-height:68px;" placeholder="例如：品相记录、证书编号、保管位置…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <span class="field-error" id="formError" hidden style="margin-right:auto;"></span>
+          <button type="button" class="btn btn-secondary" data-close="formModal">取消</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveItem">保存藏品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">确认删除藏品</h2>
+        <button type="button" class="icon-btn" data-close="confirmModal" aria-label="取消删除">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:14px;color:var(--ink-secondary);" id="confirmModalText"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="confirmModal">取消</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmDelete">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清大图预览">
+    <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="关闭大图">×</button>
+    <img id="lightboxImg" src="" alt="藏品大图预览">
+    <div class="lightbox-hint">点击图片可放大 / 还原</div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'cangpinzhi_items_v1';
+      const DEMO_PASSCODE = 'demo1234';
+      const SUGGESTED_TAGS = ['瓷板画', '粉彩', '民国', '珠山八友', '王琦', '人物画', '诗意图', '花鸟', '山水', '青花'];
+
+      // Initial real collection record provided by the user.
+      // Private fields (price / purchaseSource / privateNotes) are intentionally left empty (never fabricated).
+      const INITIAL_ITEMS = [
+        {
+          id: 'item-wangqi-luohua-1931',
+          name: '王琦《落花》瓷板画',
+          year: '1931',
+          author: '王琦',
+          images: [],
+          expectedImageNote: '5c319878680455914df96ccd9fbbcbf4.jpg',
+          description: '“细数落花因坐久、缓寻芳草得归迟”这句诗写于王安石晚年罢相后，隐居在金陵（今南京）钟山（即诗中的“北山”）时期。他远离了朝廷的政治漩涡，过着闲适的田园生活。这首诗正是他当时心境和闲适生活的真实描绘。勾勒出一个摆脱了世俗羁绊、与自然相亲的隐士形象。它表达的是一种物我两忘、安然自适的生活情趣和哲学态度',
+          history: [
+            {
+              period: '1931 年',
+              note: '创作年份：王琦《落花》瓷板画创作于 1931 年。'
+            },
+            {
+              period: '诗句出处',
+              note: '题诗“细数落花因坐久、缓寻芳草得归迟”出自王安石晚年罢相隐居金陵（今南京）钟山（“北山”）时期作品。'
+            }
+          ],
+          tags: ['瓷板画', '粉彩', '民国', '王琦', '人物画', '诗意图'],
+          createdAt: '1931'
+        }
+      ];
+
+      // Separate in-memory private table mirroring `item_private` in Supabase/CloudBase
+      const INITIAL_PRIVATE = {
+        'item-wangqi-luohua-1931': {
+          price: '',
+          purchaseSource: '',
+          privateNotes: ''
+        }
+      };
+
+      // State
+      let state = {
+        items: loadItems(),
+        privateMap: loadPrivateMap(),
+        isAdmin: false,
+        searchQuery: '',
+        selectedTags: [],
+        tagLogic: 'AND', // 'AND' | 'OR'
+        activeItemId: null,
+        activeImageIndex: 0,
+        editingItemId: null,
+        draftImages: [],
+        draftTags: [],
+        draftHistory: []
+      };
+
+      // Persistence helpers (best-effort; wrapped in try/catch for sandboxed iframes)
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY + '_public');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(INITIAL_ITEMS));
+      }
+
+      function loadPrivateMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY + '_private');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(INITIAL_PRIVATE));
+      }
+
+      function persistData() {
+        try {
+          localStorage.setItem(STORAGE_KEY + '_public', JSON.stringify(state.items));
+          localStorage.setItem(STORAGE_KEY + '_private', JSON.stringify(state.privateMap));
+        } catch (e) {
+          // Ignore quota or sandbox restrictions
+        }
+      }
+
+      // Utility helpers
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 KB';
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function getAllTags() {
+        const seen = new Set();
+        const tags = [];
+        state.items.forEach(item => {
+          (item.tags || []).forEach(t => {
+            const clean = String(t).trim();
+            if (clean && !seen.has(clean)) {
+              seen.add(clean);
+              tags.push(clean);
+            }
+          });
+        });
+        return tags;
+      }
+
+      function getFilteredItems() {
+        const q = state.searchQuery.trim().toLowerCase();
+        return state.items.filter(item => {
+          if (q) {
+            const historyText = (item.history || []).map(h => h.period + ' ' + h.note).join(' ');
+            const haystack = [
+              item.name,
+              item.year,
+              item.author,
+              item.description,
+              (item.tags || []).join(' '),
+              historyText
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+
+          if (state.selectedTags.length > 0) {
+            const itemTags = item.tags || [];
+            if (state.tagLogic === 'AND') {
+              return state.selectedTags.every(t => itemTags.includes(t));
+            }
+            return state.selectedTags.some(t => itemTags.includes(t));
+          }
+          return true;
+        });
+      }
+
+      // Image compression via HTML5 Canvas (WebP with JPEG fallback)
+      function compressImageFile(file, maxWidth = 1200, quality = 0.78) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('读取图片失败'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('无法解析图片文件'));
+            img.onload = () => {
+              let w = img.naturalWidth;
+              let h = img.naturalHeight;
+              if (w > maxWidth) {
+                h = Math.round(h * (maxWidth / w));
+                w = maxWidth;
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+
+              let mime = 'image/webp';
+              let dataUrl = canvas.toDataURL(mime, quality);
+              if (!dataUrl.startsWith('data:image/webp')) {
+                mime = 'image/jpeg';
+                dataUrl = canvas.toDataURL(mime, quality);
+              }
+              const approxCompressedBytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+              resolve({
+                src: dataUrl,
+                mime: mime,
+                width: w,
+                height: h,
+                originalBytes: file.size,
+                compressedBytes: approxCompressedBytes,
+                name: file.name
+              });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Modal management
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+        const anyOpen = document.querySelector('.modal-backdrop.open, .lightbox.open');
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      // Rendering
+      function renderRoleUI() {
+        const pill = document.getElementById('btnRoleToggle');
+        const label = document.getElementById('roleLabel');
+        const banner = document.getElementById('adminBanner');
+        const addBtn = document.getElementById('btnAddTop');
+
+        if (state.isAdmin) {
+          pill.classList.add('is-admin');
+          label.textContent = '管理员模式';
+          banner.hidden = false;
+          addBtn.hidden = false;
+        } else {
+          pill.classList.remove('is-admin');
+          label.textContent = '访客模式';
+          banner.hidden = true;
+          addBtn.hidden = true;
+        }
+      }
+
+      function renderTagBar() {
+        const bar = document.getElementById('tagFilterBar');
+        const logicSwitch = document.getElementById('logicSwitch');
+        const clearBtn = document.getElementById('btnClearFilters');
+        const tags = getAllTags();
+
+        const hasFilters = state.selectedTags.length > 0 || state.searchQuery.trim().length > 0;
+        clearBtn.hidden = !hasFilters;
+        logicSwitch.hidden = state.selectedTags.length < 2;
+
+        logicSwitch.querySelectorAll('.logic-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.logic === state.tagLogic);
+        });
+
+        let html = `<button type="button" class="tag-chip ${state.selectedTags.length === 0 ? 'active' : ''}" data-tag="__ALL__">全部</button>`;
+        tags.forEach(tag => {
+          const active = state.selectedTags.includes(tag);
+          html += `<button type="button" class="tag-chip ${active ? 'active' : ''}" data-tag="${esc(tag)}">${esc(tag)}</button>`;
+        });
+        bar.innerHTML = html;
+      }
+
+      function renderPlaceholderHTML(item, compact) {
+        const note = item.expectedImageNote
+          ? (state.isAdmin ? `点击「编辑」上传原图（${esc(item.expectedImageNote.slice(0, 12))}…）并自动压缩` : '待管理员上传藏品高清图片')
+          : (state.isAdmin ? '点击「编辑」上传图片' : '暂无藏品图片');
+        return `
+          <div class="media-placeholder">
+            <div class="media-placeholder-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+              </svg>
+            </div>
+            <div class="media-placeholder-title">${esc(item.name)}</div>
+            <div class="media-placeholder-hint">${note}</div>
+          </div>
+        `;
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('collectionGrid');
+        const countEl = document.getElementById('resultCount');
+        const filtered = getFilteredItems();
+
+        countEl.textContent = `共 ${filtered.length} 件藏品`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>未找到匹配的藏品</h3>
+              <p>${state.items.length === 0 ? '当前暂无藏品，请切换至管理员模式录入第一件藏品。' : '请尝试调整搜索关键词或取消部分分类标签筛选。'}</p>
+              ${state.items.length > 0 ? '<button type="button" class="btn btn-secondary btn-sm" id="btnEmptyReset">清空筛选条件</button>' : ''}
+            </div>
+          `;
+          const resetBtn = document.getElementById('btnEmptyReset');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', resetFilters);
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+          const hasImg = item.images && item.images.length > 0;
+          const cover = hasImg ? item.images[0] : null;
+          const priv = state.privateMap[item.id] || {};
+          const visibleTags = (item.tags || []).slice(0, 3);
+          const extraTagCount = (item.tags || []).length - visibleTags.length;
+
+          return `
+            <article class="item-card" tabindex="0" role="button" data-item-id="${esc(item.id)}" aria-label="查看 ${esc(item.name)} 详情">
+              <div class="card-media">
+                ${cover
+                  ? `<img src="${esc(cover.src)}" alt="${esc(item.name)}" loading="lazy">`
+                  : renderPlaceholderHTML(item, true)}
+                ${item.year ? `<span class="year-badge">${esc(item.year)}</span>` : ''}
+                ${hasImg && item.images.length > 1 ? `<span class="img-count-badge">${item.images.length} 张</span>` : ''}
+              </div>
+              <div class="card-body">
+                <h2 class="card-title">${esc(item.name)}</h2>
+                ${item.author ? `<div class="card-author">${esc(item.author)}</div>` : ''}
+                ${visibleTags.length > 0 ? `
+                  <div class="card-tags">
+                    ${visibleTags.map(t => `<span class="mini-tag">${esc(t)}</span>`).join('')}
+                    ${extraTagCount > 0 ? `<span class="mini-tag">+${extraTagCount}</span>` : ''}
+                  </div>
+                ` : ''}
+                ${state.isAdmin ? `
+                  <div class="card-private-bar">
+                    <span>内部价格</span>
+                    <span class="card-private-val">${priv.price ? esc(priv.price) : '未录入'}</span>
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderRoleUI();
+        renderTagBar();
+        renderGrid();
+      }
+
+      function resetFilters() {
+        state.searchQuery = '';
+        state.selectedTags = [];
+        document.getElementById('searchInput').value = '';
+        document.getElementById('btnClearSearch').hidden = true;
+        renderTagBar();
+        renderGrid();
+      }
+
+      // Detail Modal
+      function openDetail(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        state.activeItemId = itemId;
+        state.activeImageIndex = 0;
+        renderDetailContent();
+        openModal('detailModal');
+      }
+
+      function renderDetailContent() {
+        const item = state.items.find(i => i.id === state.activeItemId);
+        if (!item) return;
+
+        const body = document.getElementById('detailModalBody');
+        const footer = document.getElementById('detailModalFooter');
+        const images = item.images || [];
+        const hasImages = images.length > 0;
+        const currentImg = hasImages ? images[Math.min(state.activeImageIndex, images.length - 1)] : null;
+        const priv = state.privateMap[item.id] || {};
+
+        let galleryHtml = '';
+        if (hasImages) {
+          galleryHtml = `
+            <div class="gallery-stage">
+              <img src="${esc(currentImg.src)}" alt="${esc(item.name)}" id="detailMainImg">
+              ${images.length > 1 ? `
+                <button type="button" class="gallery-nav prev" id="btnPrevImg" aria-label="上一张">‹</button>
+                <button type="button" class="gallery-nav next" id="btnNextImg" aria-label="下一张">›</button>
+              ` : ''}
+            </div>
+            ${images.length > 1 ? `
+              <div class="gallery-thumbs">
+                ${images.map((img, idx) => `
+                  <button type="button" class="gallery-thumb ${idx === state.activeImageIndex ? 'active' : ''}" data-thumb-idx="${idx}" aria-label="查看第 ${idx + 1} 张">
+                    <img src="${esc(img.src)}" alt="">
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+            ${currentImg.compressedBytes ? `
+              <div class="field-hint" style="margin-top:8px;">
+                已前端压缩：${esc(currentImg.width)}×${esc(currentImg.height)}px · ${esc(formatBytes(currentImg.originalBytes))} → ${esc(formatBytes(currentImg.compressedBytes))}（点击图片可放大查看细节）
+              </div>
+            ` : `<div class="field-hint" style="margin-top:8px;">点击图片可全屏放大查看细节</div>`}
+          `;
+        } else {
+          galleryHtml = `
+            <div class="gallery-stage">
+              ${renderPlaceholderHTML(item, false)}
+            </div>
+            ${state.isAdmin ? `
+              <div style="margin-top:10px;text-align:center;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuickUploadFromDetail">上传藏品原图（自动压缩 WebP）</button>
+              </div>
+            ` : ''}
+          `;
+        }
+
+        const historyHtml = (item.history && item.history.length > 0)
+          ? `<ul class="timeline">${item.history.map(h => `
+              <li class="timeline-item">
+                <div class="timeline-period">${esc(h.period || '记录')}</div>
+                <div class="timeline-note">${esc(h.note)}</div>
+              </li>
+            `).join('')}</ul>`
+          : `<p class="detail-description" style="color:var(--muted);">暂无历史记录。</p>`;
+
+        const privateHtml = state.isAdmin
+          ? `
+            <div class="private-box">
+              <div class="private-box-head">
+                <span class="private-badge">仅管理员可见档案</span>
+                <span class="private-table-tag">item_private</span>
+              </div>
+              <div class="private-grid">
+                <div class="private-field">
+                  <div class="private-field-label">内部估价 / 购入价</div>
+                  <div class="private-field-val ${priv.price ? '' : 'is-empty'}">${priv.price ? esc(priv.price) : '未录入（点击下方编辑）'}</div>
+                </div>
+                <div class="private-field">
+                  <div class="private-field-label">购入来源 / 渠道</div>
+                  <div class="private-field-val ${priv.purchaseSource ? '' : 'is-empty'}">${priv.purchaseSource ? esc(priv.purchaseSource) : '未录入'}</div>
+                </div>
+              </div>
+              <div class="private-field" style="margin-top:10px;">
+                <div class="private-field-label">内部备注</div>
+                <div class="private-field-val ${priv.privateNotes ? '' : 'is-empty'}" style="font-weight:400;white-space:pre-wrap;">${priv.privateNotes ? esc(priv.privateNotes) : '暂无内部备注'}</div>
+              </div>
+            </div>
+          `
+          : `
+            <div class="visitor-lock-note">
+              <span>价格、购入渠道与内部备注已隐藏（仅管理员登录后可见）。</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnDetailToAdmin">管理员登录</button>
+            </div>
+          `;
+
+        body.innerHTML = `
+          <div class="detail-layout">
+            <div>${galleryHtml}</div>
+            <div>
+              <div class="detail-meta-row">
+                ${item.year ? `<span class="detail-year-tag">${esc(item.year)}</span>` : ''}
+                ${item.author ? `<span class="detail-author-tag">${esc(item.author)}</span>` : ''}
+              </div>
+              <h3 class="detail-heading">${esc(item.name)}</h3>
+              ${(item.tags && item.tags.length > 0) ? `
+                <div class="detail-tags">
+                  ${item.tags.map(t => `<button type="button" class="detail-tag-btn" data-filter-tag="${esc(t)}"># ${esc(t)}</button>`).join('')}
+                </div>
+              ` : ''}
+
+              <div class="detail-section">
+                <h4 class="detail-section-title">详细介绍</h4>
+                <p class="detail-description">${item.description ? esc(item.description) : '暂无详细介绍。'}</p>
+              </div>
+
+              <div class="detail-section">
+                <h4 class="detail-section-title">历史脉络</h4>
+                ${historyHtml}
+              </div>
+
+              ${privateHtml}
+            </div>
+          </div>
+        `;
+
+        if (state.isAdmin) {
+          footer.innerHTML = `
+            <button type="button" class="btn btn-danger-outline" id="btnDeleteItem" style="margin-right:auto;">删除藏品</button>
+            <button type="button" class="btn btn-secondary" data-close="detailModal">关闭</button>
+            <button type="button" class="btn btn-primary" id="btnEditItem">编辑藏品</button>
+          `;
+        } else {
+          footer.innerHTML = `<button type="button" class="btn btn-secondary" data-close="detailModal">关闭</button>`;
+        }
+
+        // Bind detail interactions
+        const mainImg = document.getElementById('detailMainImg');
+        if (mainImg) {
+          mainImg.addEventListener('click', () => openLightbox(currentImg.src));
+        }
+        const prevBtn = document.getElementById('btnPrevImg');
+        const nextBtn = document.getElementById('btnNextImg');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            state.activeImageIndex = (state.activeImageIndex - 1 + images.length) % images.length;
+            renderDetailContent();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            state.activeImageIndex = (state.activeImageIndex + 1) % images.length;
+            renderDetailContent();
+          });
+        }
+        body.querySelectorAll('.gallery-thumb').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeImageIndex = Number(btn.dataset.thumbIdx);
+            renderDetailContent();
+          });
+        });
+        body.querySelectorAll('[data-filter-tag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tag = btn.dataset.filterTag;
+            state.selectedTags = [tag];
+            closeModal('detailModal');
+            renderTagBar();
+            renderGrid();
+          });
+        });
+
+        const detailToAdmin = document.getElementById('btnDetailToAdmin');
+        if (detailToAdmin) {
+          detailToAdmin.addEventListener('click', () => {
+            openLoginModal();
+          });
+        }
+        const quickUpload = document.getElementById('btnQuickUploadFromDetail');
+        if (quickUpload) {
+          quickUpload.addEventListener('click', () => {
+            closeModal('detailModal');
+            openItemForm(item.id);
+          });
+        }
+        const editBtn = document.getElementById('btnEditItem');
+        if (editBtn) {
+          editBtn.addEventListener('click', () => {
+            closeModal('detailModal');
+            openItemForm(item.id);
+          });
+        }
+        const deleteBtn = document.getElementById('btnDeleteItem');
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', () => {
+            document.getElementById('confirmModalText').textContent = `确定要删除「${item.name}」及其私密档案记录吗？此操作无法撤销。`;
+            openModal('confirmModal');
+          });
+        }
+      }
+
+      // Lightbox
+      function openLightbox(src) {
+        const img = document.getElementById('lightboxImg');
+        img.src = src;
+        img.classList.remove('zoomed');
+        document.getElementById('lightbox').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('open');
+        const anyOpen = document.querySelector('.modal-backdrop.open');
+        if (!anyOpen) document.body.style.overflow = '';
+      }
+
+      // Admin Login
+      function openLoginModal() {
+        document.getElementById('adminPassInput').value = '';
+        const err = document.getElementById('loginError');
+        err.hidden = true;
+        err.textContent = '';
+        openModal('loginModal');
+        setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
+      }
+
+      // Add / Edit Form
+      function openItemForm(itemId) {
+        state.editingItemId = itemId || null;
+        document.getElementById('formError').hidden = true;
+        document.getElementById('uploadError').hidden = true;
+
+        if (itemId) {
+          const item = state.items.find(i => i.id === itemId);
+          const priv = state.privateMap[itemId] || {};
+          document.getElementById('formModalTitle').textContent = '编辑藏品';
+          document.getElementById('fName').value = item.name || '';
+          document.getElementById('fYear').value = item.year || '';
+          document.getElementById('fAuthor').value = item.author || '';
+          document.getElementById('fDesc').value = item.description || '';
+          document.getElementById('fPrice').value = priv.price || '';
+          document.getElementById('fSource').value = priv.purchaseSource || '';
+          document.getElementById('fNotes').value = priv.privateNotes || '';
+          state.draftImages = JSON.parse(JSON.stringify(item.images || []));
+          state.draftTags = [...(item.tags || [])];
+          state.draftHistory = JSON.parse(JSON.stringify(item.history || []));
+        } else {
+          document.getElementById('formModalTitle').textContent = '新增藏品';
+          document.getElementById('fName').value = '';
+          document.getElementById('fYear').value = '';
+          document.getElementById('fAuthor').value = '';
+          document.getElementById('fDesc').value = '';
+          document.getElementById('fPrice').value = '';
+          document.getElementById('fSource').value = '';
+          document.getElementById('fNotes').value = '';
+          state.draftImages = [];
+          state.draftTags = [];
+          state.draftHistory = [{ period: '', note: '' }];
+        }
+
+        renderUploadPreviews();
+        renderDraftTags();
+        renderHistoryEditor();
+        openModal('formModal');
+      }
+
+      function renderUploadPreviews() {
+        const list = document.getElementById('uploadPreviewList');
+        if (state.draftImages.length === 0) {
+          list.innerHTML = '';
+          return;
+        }
+        list.innerHTML = state.draftImages.map((img, idx) => `
+          <div class="upload-preview-item">
+            <img src="${esc(img.src)}" alt="">
+            ${idx === 0 ? '<span class="upload-cover-badge">封面</span>' : ''}
+            <button type="button" class="upload-remove-btn" data-remove-img="${idx}" aria-label="移除图片">×</button>
+            <div class="upload-preview-meta">
+              ${img.compressedBytes
+                ? `${esc(formatBytes(img.originalBytes))} → <strong>${esc(formatBytes(img.compressedBytes))}</strong>`
+                : '已上传图片'}
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-remove-img]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.removeImg);
+            state.draftImages.splice(idx, 1);
+            renderUploadPreviews();
+          });
+        });
+      }
+
+      function renderDraftTags() {
+        const wrap = document.getElementById('tagEditorWrap');
+        const input = document.getElementById('tagInlineInput');
+        wrap.querySelectorAll('.editable-tag').forEach(el => el.remove());
+
+        state.draftTags.forEach((tag, idx) => {
+          const span = document.createElement('span');
+          span.className = 'editable-tag';
+          span.innerHTML = `${esc(tag)} <button type="button" aria-label="删除标签 ${esc(tag)}">×</button>`;
+          span.querySelector('button').addEventListener('click', () => {
+            state.draftTags.splice(idx, 1);
+            renderDraftTags();
+          });
+          wrap.insertBefore(span, input);
+        });
+
+        const quickRow = document.getElementById('quickTagsRow');
+        const available = SUGGESTED_TAGS.filter(t => !state.draftTags.includes(t));
+        quickRow.innerHTML = available.slice(0, 8).map(t =>
+          `<button type="button" class="quick-tag-btn" data-quick-tag="${esc(t)}">+ ${esc(t)}</button>`
+        ).join('');
+        quickRow.querySelectorAll('[data-quick-tag]').forEach(btn => {
+          btn.addEventListener('click', () => addDraftTag(btn.dataset.quickTag));
+        });
+      }
+
+      function addDraftTag(raw) {
+        const parts = String(raw).split(/[,，]/).map(s => s.trim()).filter(Boolean);
+        let changed = false;
+        parts.forEach(p => {
+          if (!state.draftTags.includes(p)) {
+            state.draftTags.push(p);
+            changed = true;
+          }
+        });
+        if (changed) renderDraftTags();
+      }
+
+      function renderHistoryEditor() {
+        const container = document.getElementById('historyEditorList');
+        if (state.draftHistory.length === 0) {
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无历史节点，可点击上方「+ 添加节点」。</div>`;
+          return;
+        }
+        container.innerHTML = state.draftHistory.map((row, idx) => `
+          <div class="history-row" data-hist-idx="${idx}">
+            <input type="text" class="hist-period-input" placeholder="年份/时期" value="${esc(row.period || '')}" data-hist-field="period" style="padding:7px 9px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;">
+            <input type="text" placeholder="历史/传承说明" value="${esc(row.note || '')}" data-hist-field="note" style="padding:7px 9px;border:1px solid var(--border-strong);border-radius:8px;font-size:13px;">
+            <button type="button" class="icon-btn" data-remove-hist="${idx}" aria-label="删除此节点" style="width:30px;height:30px;font-size:15px;">×</button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-hist-field]').forEach(input => {
+          input.addEventListener('input', () => {
+            const rowIdx = Number(input.closest('.history-row').dataset.histIdx);
+            state.draftHistory[rowIdx][input.dataset.histField] = input.value;
+          });
+        });
+
+        container.querySelectorAll('[data-remove-hist]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.draftHistory.splice(Number(btn.dataset.removeHist), 1);
+            renderHistoryEditor();
+          });
+        });
+      }
+
+      // Event Wiring
+      document.getElementById('btnRoleToggle').addEventListener('click', () => {
+        if (state.isAdmin) {
+          state.isAdmin = false;
+          renderAll();
+        } else {
+          openLoginModal();
+        }
+      });
+
+      document.getElementById('btnExitAdmin').addEventListener('click', () => {
+        state.isAdmin = false;
+        renderAll();
+      });
+
+      document.getElementById('btnAddTop').addEventListener('click', () => openItemForm(null));
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('adminPassInput').value.trim();
+        const err = document.getElementById('loginError');
+        if (val !== DEMO_PASSCODE) {
+          err.textContent = '口令不正确，请输入演示口令：demo1234';
+          err.hidden = false;
+          return;
+        }
+        state.isAdmin = true;
+        closeModal('loginModal');
+        renderAll();
+        if (document.getElementById('detailModal').classList.contains('open')) {
+          renderDetailContent();
+        }
+      });
+
+      // Search & Filter Events
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        state.searchQuery = searchInput.value;
+        clearSearchBtn.hidden = !state.searchQuery;
+        renderTagBar();
+        renderGrid();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        clearSearchBtn.hidden = true;
+        renderTagBar();
+        renderGrid();
+        searchInput.focus();
+      });
+
+      document.getElementById('tagFilterBar').addEventListener('click', (e) => {
+        const chip = e.target.closest('.tag-chip');
+        if (!chip) return;
+        const tag = chip.dataset.tag;
+        if (tag === '__ALL__') {
+          state.selectedTags = [];
+        } else {
+          const idx = state.selectedTags.indexOf(tag);
+          if (idx >= 0) state.selectedTags.splice(idx, 1);
+          else state.selectedTags.push(tag);
+        }
+        renderTagBar();
+        renderGrid();
+      });
+
+      document.getElementById('logicSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.logic-btn');
+        if (!btn) return;
+        state.tagLogic = btn.dataset.logic;
+        renderTagBar();
+        renderGrid();
+      });
+
+      document.getElementById('btnClearFilters').addEventListener('click', resetFilters);
+
+      // Card Click / Keyboard
+      document.getElementById('collectionGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('.item-card');
+        if (!card) return;
+        openDetail(card.dataset.itemId);
+      });
+      document.getElementById('collectionGrid').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const card = e.target.closest('.item-card');
+          if (!card) return;
+          e.preventDefault();
+          openDetail(card.dataset.itemId);
+        }
+      });
+
+      // Modal Close Buttons & Backdrop
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+
+      // Lightbox Events
+      document.getElementById('btnCloseLightbox').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox') closeLightbox();
+      });
+      document.getElementById('lightboxImg').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('zoomed');
+      });
+
+      // Image Upload & Compression
+      document.getElementById('btnPickImages').addEventListener('click', () => {
+        document.getElementById('imageFileInput').click();
+      });
+
+      document.getElementById('imageFileInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        const err = document.getElementById('uploadError');
+        err.hidden = true;
+        if (files.length === 0) return;
+
+        const btn = document.getElementById('btnPickImages');
+        btn.disabled = true;
+        btn.textContent = '正在压缩处理…';
+
+        try {
+          for (const file of files) {
+            if (!file.type.startsWith('image/')) continue;
+            const compressed = await compressImageFile(file, 1200, 0.78);
+            state.draftImages.push(compressed);
+          }
+          renderUploadPreviews();
+        } catch (ex) {
+          err.textContent = ex.message || '图片处理失败，请重试';
+          err.hidden = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '选择 / 拍摄图片';
+          e.target.value = '';
+        }
+      });
+
+      // Tag Inline Input
+      document.getElementById('tagInlineInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          const val = e.currentTarget.value.trim();
+          if (val) {
+            addDraftTag(val);
+            e.currentTarget.value = '';
+          }
+        } else if (e.key === 'Backspace' && e.currentTarget.value === '' && state.draftTags.length > 0) {
+          state.draftTags.pop();
+          renderDraftTags();
+        }
+      });
+
+      // History Add Row
+      document.getElementById('btnAddHistoryRow').addEventListener('click', () => {
+        state.draftHistory.push({ period: '', note: '' });
+        renderHistoryEditor();
+      });
+
+      // Save Form
+      document.getElementById('itemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const err = document.getElementById('formError');
+        if (!name) {
+          err.textContent = '请填写藏品名称';
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+
+        // Flush pending tag text if user didn't press Enter
+        const pendingTag = document.getElementById('tagInlineInput').value.trim();
+        if (pendingTag) {
+          addDraftTag(pendingTag);
+          document.getElementById('tagInlineInput').value = '';
+        }
+
+        const cleanedHistory = state.draftHistory
+          .map(h => ({ period: (h.period || '').trim(), note: (h.note || '').trim() }))
+          .filter(h => h.period || h.note);
+
+        const id = state.editingItemId || ('item-' + Date.now());
+        const itemData = {
+          id,
+          name,
+          year: document.getElementById('fYear').value.trim(),
+          author: document.getElementById('fAuthor').value.trim(),
+          images: state.draftImages,
+          description: document.getElementById('fDesc').value.trim(),
+          history: cleanedHistory,
+          tags: [...state.draftTags],
+          createdAt: document.getElementById('fYear').value.trim() || new Date().toISOString().slice(0, 10)
+        };
+
+        const privateData = {
+          price: document.getElementById('fPrice').value.trim(),
+          purchaseSource: document.getElementById('fSource').value.trim(),
+          privateNotes: document.getElementById('fNotes').value.trim()
+        };
+
+        if (state.editingItemId) {
+          const idx = state.items.findIndex(i => i.id === state.editingItemId);
+          if (idx >= 0) state.items[idx] = itemData;
+        } else {
+          state.items.unshift(itemData);
+        }
+        state.privateMap[id] = privateData;
+
+        persistData();
+        closeModal('formModal');
+        renderAll();
+        openDetail(id);
+      });
+
+      // Confirm Delete
+      document.getElementById('btnConfirmDelete').addEventListener('click', () => {
+        if (!state.activeItemId) return;
+        state.items = state.items.filter(i => i.id !== state.activeItemId);
+        delete state.privateMap[state.activeItemId];
+        state.activeItemId = null;
+        persistData();
+        closeModal('confirmModal');
+        closeModal('detailModal');
+        renderAll();
+      });
+
+      // ESC key support
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('lightbox').classList.contains('open')) {
+          closeLightbox();
+          return;
+        }
+        const openModals = ['confirmModal', 'formModal', 'loginModal', 'detailModal'];
+        for (const id of openModals) {
+          if (document.getElementById(id).classList.contains('open')) {
+            closeModal(id);
+            break;
+          }
+        }
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
