@@ -45,5 +45,32 @@
     "history": [],
     "tags": ["海岛", "罗汉松"],
     "createdAt": ""
+  },
+  {
+    "id": "item-huanghuali-tianxia-001",
+    "name": "天下第一案",
+    "category": "黄花梨",
+    "year": "明末清初",
+    "author": "",
+    "size": "长453 × 宽56 × 通高93 cm",
+    "images": [
+      { "src": "images/tianxia-01.jpg" },
+      { "src": "images/tianxia-02.jpg" },
+      { "src": "images/tianxia-03.jpg" }
+    ],
+    "description": "明末清初 黄花梨独板架几式巨型供案；独板，厚7.8–8.8 cm；总重289 kg（案面205 kg）",
+    "auctionRecords": [
+      {
+        "date": "2021秋拍",
+        "house": "北京保利",
+        "price": "1.15亿元"
+      }
+    ],
+    "publications": [
+      { "title": "中国古典家具世界拍卖纪录 · 首件破亿" }
+    ],
+    "history": [],
+    "tags": ["黄花梨", "供案", "独板"],
+    "createdAt": ""
   }
 ]
