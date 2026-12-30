@@ -1,0 +1,49 @@
+[
+  {
+    "id": "item-wangdafan-yuwang-1946",
+    "name": "王大凡《禹王治水图》",
+    "category": "陶瓷",
+    "year": "1946",
+    "author": "王大凡",
+    "size": "约 101×46 cm",
+    "images": [
+      { "src": "images/yuwang.jpg" }
+    ],
+    "description": "“禹王治水图。时在丙戌初夏之月黟山樵子大凡王堃画于昌江”，钤印“王堃、大凡”",
+    "auctionRecords": [
+      {
+        "date": "2011年",
+        "house": "中国嘉德",
+        "price": "成交价RMB920万"
+      }
+    ],
+    "publications": [],
+    "history": [
+      {
+        "period": "1946 年",
+        "note": "创作年代：丙戌初夏之月，题款“黟山樵子大凡王堃画于昌江”，钤印“王堃、大凡”。"
+      }
+    ],
+    "tags": ["王大凡", "瓷板画", "粉彩", "人物画"],
+    "createdAt": "1946"
+  },
+  {
+    "id": "item-haidao-luohansong",
+    "name": "海岛罗汉松盆景",
+    "category": "罗汉松",
+    "year": "年代不详",
+    "author": "",
+    "size": "待填",
+    "images": [
+      { "src": "images/luohansong.jpg" }
+    ],
+    "description": "待补充",
+    "auctionRecords": [],
+    "publications": [
+      { "title": "《中国盆景赏石》" }
+    ],
+    "history": [],
+    "tags": ["海岛", "罗汉松"],
+    "createdAt": ""
+  }
+]
