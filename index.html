@@ -12,16 +12,13 @@
       --border: #e2dbce;
       --border-strong: #cfc5b4;
       --ink: #1f1d1a;
-      --ink-secondary: #4a453e;
-      --muted: #756e63;
+      --ink-secondary: #433e37;
+      --muted: #686156;
       --brand: #8f2d27;
       --brand-hover: #74221d;
       --brand-soft: #f8eceb;
       --accent: #27584e;
       --accent-soft: #eaf2f0;
-      --warn-bg: #fdf6e7;
-      --warn-border: #e6cfa0;
-      --warn-ink: #7a520b;
       --radius-sm: 8px;
       --radius: 14px;
       --radius-lg: 18px;
@@ -49,8 +46,8 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
-      font-size: 14px;
+      line-height: 1.65;
+      font-size: 16px;
       min-height: 100vh;
     }
 
@@ -88,7 +85,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(246, 243, 237, 0.92);
+      background: rgba(246, 243, 237, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -97,7 +94,7 @@
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -108,19 +105,19 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       min-width: 0;
     }
 
     .brand-seal {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
       background: var(--brand);
       color: #fff;
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 16px;
+      font-size: 19px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -131,7 +128,7 @@
     .brand-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 700;
       line-height: 1.2;
       color: var(--ink);
@@ -140,7 +137,7 @@
 
     .brand-subtitle {
       font-family: var(--font-serif);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       line-height: 1.25;
       margin-top: 2px;
@@ -157,10 +154,10 @@
     .role-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 7px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       border: 1px solid var(--border-strong);
       background: var(--surface);
@@ -179,8 +176,8 @@
     }
 
     .role-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--muted);
     }
@@ -195,10 +192,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 500;
       transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
       white-space: nowrap;
@@ -209,8 +206,8 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 8px 13px;
+      font-size: 14px;
     }
 
     .btn-primary {
@@ -251,6 +248,37 @@
       background: var(--brand-soft);
     }
 
+    /* Like Button */
+    .btn-like {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-like:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .btn-like.is-liked {
+      background: var(--brand-soft);
+      border-color: rgba(143, 45, 39, 0.45);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .btn-like svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-like.is-liked svg path {
+      fill: var(--brand);
+      stroke: var(--brand);
+    }
+
     /* Main Layout */
     .container {
       max-width: 1120px;
@@ -265,13 +293,13 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 11px 14px;
+      padding: 13px 16px;
       margin-bottom: 16px;
       border-radius: var(--radius);
       background: var(--accent-soft);
-      border: 1px solid rgba(39, 88, 78, 0.22);
+      border: 1px solid rgba(39, 88, 78, 0.24);
       color: var(--accent);
-      font-size: 13px;
+      font-size: 15px;
     }
 
     .admin-banner-text {
@@ -288,12 +316,40 @@
       flex-wrap: wrap;
     }
 
+    /* Share View Banner */
+    .share-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius);
+      background: var(--brand-soft);
+      border: 1px solid rgba(143, 45, 39, 0.24);
+      color: var(--brand);
+      font-size: 15px;
+    }
+
+    .share-banner-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .share-banner-meta {
+      color: var(--ink-secondary);
+      font-size: 14px;
+      margin-left: 6px;
+    }
+
     /* Controls Panel */
     .controls-panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 15px;
       margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
     }
@@ -301,7 +357,7 @@
     .search-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -313,7 +369,7 @@
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 13px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
@@ -322,11 +378,11 @@
 
     .search-input {
       width: 100%;
-      padding: 9px 34px 9px 36px;
-      border: 1px solid var(--border);
+      padding: 11px 38px 11px 40px;
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--bg);
-      font-size: 14px;
+      font-size: 16px;
       transition: border-color 0.16s ease, background-color 0.16s ease;
     }
 
@@ -343,12 +399,12 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 16px;
+      font-size: 20px;
     }
 
     .search-clear:hover {
@@ -360,14 +416,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       white-space: nowrap;
     }
 
     .filter-bar {
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -379,20 +435,20 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .cat-chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 12px;
+      padding: 7px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 600;
       line-height: 1.2;
       transition: all 0.15s ease;
@@ -412,7 +468,7 @@
 
     .filter-divider {
       color: var(--border-strong);
-      font-size: 16px;
+      font-size: 18px;
       line-height: 1;
       user-select: none;
       margin: 0 2px;
@@ -422,17 +478,17 @@
       display: inline-flex;
       align-items: center;
       gap: 2px;
-      padding: 2px;
+      padding: 3px;
       background: var(--surface-warm);
-      border-radius: 6px;
-      font-size: 11px;
+      border-radius: 7px;
+      font-size: 13px;
     }
 
     .logic-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 5px;
       font-weight: 500;
     }
@@ -447,7 +503,7 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex: 1 1 auto;
       min-width: 0;
     }
@@ -463,12 +519,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 5px 11px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-secondary);
-      font-size: 12px;
+      font-size: 14px;
       line-height: 1.2;
       transition: all 0.15s ease;
     }
@@ -489,8 +545,8 @@
       border: none;
       background: transparent;
       color: var(--brand);
-      font-size: 12px;
-      padding: 2px 6px;
+      font-size: 14px;
+      padding: 4px 6px;
       text-decoration: underline;
     }
 
@@ -501,13 +557,20 @@
       gap: 12px;
     }
 
+    @media (max-width: 420px) {
+      .collection-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
     @media (min-width: 680px) {
       .collection-grid {
-        grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
         gap: 18px;
       }
       .header-inner {
-        padding: 14px 24px;
+        padding: 15px 24px;
       }
       .container {
         padding: 24px 24px 56px;
@@ -565,48 +628,48 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
+      padding: 18px;
       color: var(--muted);
       background: linear-gradient(180deg, #f3efe7 0%, #eae3d5 100%);
       border-bottom: 1px solid var(--border);
     }
 
     .media-placeholder-icon {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid var(--border);
       display: grid;
       place-items: center;
       color: var(--brand);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .media-placeholder-title {
       font-family: var(--font-serif);
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .media-placeholder-hint {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.4;
-      max-width: 170px;
+      line-height: 1.45;
+      max-width: 190px;
     }
 
     .year-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(31, 29, 26, 0.76);
+      background: rgba(31, 29, 26, 0.78);
       color: #fff;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.04em;
       backdrop-filter: blur(4px);
@@ -616,11 +679,11 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(39, 88, 78, 0.88);
+      background: rgba(39, 88, 78, 0.9);
       color: #fff;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 600;
       backdrop-filter: blur(4px);
     }
@@ -629,31 +692,31 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(31, 29, 26, 0.68);
+      background: rgba(31, 29, 26, 0.72);
       color: #fff;
-      font-size: 11px;
+      font-size: 13px;
     }
 
     .card-body {
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       flex: 1;
     }
 
     @media (min-width: 680px) {
       .card-body {
-        padding: 14px 16px 16px;
+        padding: 15px 16px 16px;
       }
     }
 
     .card-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1.35;
       color: var(--ink);
@@ -664,30 +727,78 @@
     }
 
     .card-meta-line {
-      font-size: 11px;
+      font-size: 14px;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     .card-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: auto;
     }
 
     .mini-tag {
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 5px;
       background: var(--surface-warm);
       color: var(--ink-secondary);
-      font-size: 11px;
+      font-size: 13px;
       line-height: 1.4;
+    }
+
+    .card-foot-row {
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      line-height: 1.25;
+      transition: all 0.15s ease;
+    }
+
+    .card-action-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .card-action-btn.is-liked {
+      border-color: rgba(143, 45, 39, 0.45);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .card-action-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .card-action-btn.is-liked svg path {
+      fill: var(--brand);
+      stroke: var(--brand);
     }
 
     .card-private-bar {
       margin-top: 4px;
-      padding: 6px 8px;
+      padding: 7px 10px;
       border-radius: 7px;
       background: var(--accent-soft);
       border: 1px dashed rgba(39, 88, 78, 0.3);
@@ -695,7 +806,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 11px;
+      font-size: 14px;
       color: var(--accent);
     }
 
@@ -716,15 +827,15 @@
     }
 
     .empty-state h3 {
-      margin: 0 0 6px;
+      margin: 0 0 8px;
       font-family: var(--font-serif);
       color: var(--ink);
-      font-size: 17px;
+      font-size: 20px;
     }
 
     .empty-state p {
-      margin: 0 0 16px;
-      font-size: 13px;
+      margin: 0 0 18px;
+      font-size: 15px;
     }
 
     /* Modals */
@@ -753,7 +864,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       max-height: 92vh;
       max-height: 92dvh;
       background: var(--surface);
@@ -774,7 +885,7 @@
     }
 
     .modal-sheet.narrow {
-      max-width: 440px;
+      max-width: 480px;
     }
 
     @media (min-width: 720px) {
@@ -789,7 +900,7 @@
     }
 
     .modal-header {
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -801,22 +912,23 @@
     .modal-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--ink-secondary);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      font-size: 22px;
       line-height: 1;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -834,16 +946,90 @@
     }
 
     .modal-footer {
-      padding: 12px 18px;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding: 13px 18px;
+      padding-bottom: max(13px, env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
+    }
+
+    /* Share Modal Controls */
+    .scope-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .scope-tab {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .scope-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .share-check-list {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .share-check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .share-check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .share-check-meta {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .share-link-box {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      color: var(--ink);
     }
 
     /* Detail View Layout */
@@ -885,19 +1071,19 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: none;
-      background: rgba(31, 29, 26, 0.56);
+      background: rgba(31, 29, 26, 0.62);
       color: #fff;
-      font-size: 18px;
+      font-size: 22px;
       display: grid;
       place-items: center;
     }
 
     .gallery-nav:hover {
-      background: rgba(31, 29, 26, 0.78);
+      background: rgba(31, 29, 26, 0.82);
     }
 
     .gallery-nav.prev { left: 8px; }
@@ -912,8 +1098,8 @@
     }
 
     .gallery-thumb {
-      width: 52px;
-      height: 68px;
+      width: 58px;
+      height: 76px;
       border-radius: 6px;
       overflow: hidden;
       border: 2px solid transparent;
@@ -938,39 +1124,39 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .detail-cat-tag {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 6px;
       background: var(--accent);
       color: #fff;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     .detail-year-tag {
       display: inline-block;
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 6px;
       background: var(--brand);
       color: #fff;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       letter-spacing: 0.04em;
     }
 
     .detail-author-tag {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--muted);
     }
 
     .detail-heading {
       margin: 0 0 12px;
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.3;
       color: var(--ink);
@@ -979,17 +1165,17 @@
     .detail-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-bottom: 14px;
     }
 
     .detail-tag-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--ink-secondary);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .detail-tag-btn:hover {
@@ -1001,12 +1187,12 @@
     .spec-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
-      padding: 10px 12px;
+      gap: 10px 18px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 15px;
       color: var(--ink-secondary);
     }
 
@@ -1017,7 +1203,7 @@
     }
 
     .spec-label {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       font-weight: 600;
     }
@@ -1028,14 +1214,14 @@
     }
 
     .detail-section {
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
     .detail-section-title {
       margin: 0 0 10px;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
       display: flex;
@@ -1045,8 +1231,8 @@
 
     .detail-description {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.85;
+      font-size: 17px;
+      line-height: 1.9;
       color: var(--ink-secondary);
       white-space: pre-wrap;
     }
@@ -1061,7 +1247,7 @@
     }
 
     .record-item {
-      padding: 9px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1070,7 +1256,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: 15px;
     }
 
     .record-main {
@@ -1100,11 +1286,11 @@
     }
 
     .pub-item {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-sm);
       background: var(--surface-warm);
       border: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 15px;
       color: var(--ink-secondary);
     }
 
@@ -1117,8 +1303,8 @@
 
     .timeline-item {
       position: relative;
-      padding-left: 18px;
-      padding-bottom: 12px;
+      padding-left: 20px;
+      padding-bottom: 14px;
       border-left: 2px solid var(--border);
       margin-left: 5px;
     }
@@ -1132,7 +1318,7 @@
       content: "";
       position: absolute;
       left: -6px;
-      top: 6px;
+      top: 7px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
@@ -1142,22 +1328,22 @@
     }
 
     .timeline-period {
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--brand);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .timeline-note {
-      font-size: 13px;
+      font-size: 16px;
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Private Admin Box */
     .private-box {
-      margin-top: 18px;
-      padding: 14px;
+      margin-top: 20px;
+      padding: 15px;
       border-radius: var(--radius);
       background: var(--accent-soft);
       border: 1px solid rgba(39, 88, 78, 0.28);
@@ -1176,19 +1362,9 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--accent);
-    }
-
-    .private-table-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(39, 88, 78, 0.2);
-      color: var(--accent);
-      padding: 2px 7px;
-      border-radius: 5px;
     }
 
     .private-grid {
@@ -1198,20 +1374,20 @@
     }
 
     .private-field {
-      background: rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.78);
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 10px 12px;
       border: 1px solid rgba(39, 88, 78, 0.14);
     }
 
     .private-field-label {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 2px;
     }
 
     .private-field-val {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--ink);
       word-break: break-word;
@@ -1220,16 +1396,16 @@
     .private-field-val.is-empty {
       font-weight: 400;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .visitor-lock-note {
-      margin-top: 18px;
-      padding: 10px 12px;
+      margin-top: 20px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
       background: var(--bg);
       border: 1px dashed var(--border-strong);
-      font-size: 12px;
+      font-size: 14px;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -1258,72 +1434,38 @@
     }
 
     .field label {
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--ink-secondary);
     }
 
     .field input[type="text"],
     .field input[type="password"],
-    .field textarea {
+    .field textarea,
+    .field select {
       width: 100%;
-      padding: 9px 12px;
+      padding: 11px 13px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--surface);
-      font-size: 14px;
+      font-size: 16px;
     }
 
     .field textarea {
-      min-height: 92px;
+      min-height: 104px;
       resize: vertical;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .field-hint {
-      font-size: 11px;
+      font-size: 13px;
       color: var(--muted);
     }
 
     .field-error {
-      font-size: 12px;
+      font-size: 14px;
       color: var(--brand);
       font-weight: 500;
-    }
-
-    /* Info & Warning Callouts */
-    .callout {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .callout-safe {
-      background: var(--accent-soft);
-      border: 1px solid rgba(39, 88, 78, 0.25);
-      color: var(--accent);
-    }
-
-    .callout-warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-ink);
-    }
-
-    .json-export-box {
-      width: 100%;
-      min-height: 240px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--bg);
-      color: var(--ink);
-      resize: vertical;
     }
 
     /* Upload Zone */
@@ -1355,16 +1497,16 @@
     .path-add-row input {
       flex: 1 1 auto;
       min-width: 0;
-      padding: 7px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--surface);
-      font-size: 12px;
+      font-size: 14px;
     }
 
     .upload-preview-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
       gap: 10px;
       margin-top: 12px;
       text-align: left;
@@ -1386,8 +1528,8 @@
     }
 
     .upload-preview-meta {
-      padding: 5px 6px;
-      font-size: 10px;
+      padding: 6px 7px;
+      font-size: 12px;
       color: var(--muted);
       line-height: 1.3;
       word-break: break-all;
@@ -1397,13 +1539,13 @@
       position: absolute;
       top: 4px;
       right: 4px;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: none;
-      background: rgba(31, 29, 26, 0.72);
+      background: rgba(31, 29, 26, 0.78);
       color: #fff;
-      font-size: 13px;
+      font-size: 16px;
       display: grid;
       place-items: center;
     }
@@ -1412,11 +1554,11 @@
       position: absolute;
       top: 4px;
       left: 4px;
-      padding: 1px 5px;
+      padding: 2px 6px;
       border-radius: 4px;
       background: var(--brand);
       color: #fff;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
     }
 
@@ -1435,12 +1577,12 @@
     .editable-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--brand-soft);
       color: var(--brand);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 500;
     }
 
@@ -1449,34 +1591,34 @@
       background: transparent;
       color: var(--brand);
       padding: 0;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1;
     }
 
     .tag-inline-input {
       border: none !important;
       outline: none !important;
-      padding: 4px 6px !important;
-      min-width: 120px;
+      padding: 5px 6px !important;
+      min-width: 130px;
       flex: 1;
-      font-size: 13px;
+      font-size: 15px;
       background: transparent !important;
     }
 
     .quick-tags-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: 6px;
     }
 
     .quick-tag-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--bg);
-      color: var(--muted);
-      padding: 2px 8px;
+      color: var(--ink-secondary);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 13px;
     }
 
     .quick-tag-btn:hover {
@@ -1494,18 +1636,18 @@
     /* Repeatable Editor Rows */
     .history-row {
       display: grid;
-      grid-template-columns: 110px 1fr auto;
+      grid-template-columns: 116px 1fr auto;
       gap: 8px;
       align-items: start;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .auction-row {
       display: grid;
-      grid-template-columns: 96px 1fr 120px auto;
+      grid-template-columns: 104px 1fr 124px auto;
       gap: 8px;
       align-items: start;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .pub-row {
@@ -1513,14 +1655,14 @@
       grid-template-columns: 1fr auto;
       gap: 8px;
       align-items: start;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .editor-input {
-      padding: 7px 9px;
+      padding: 9px 11px;
       border: 1px solid var(--border-strong);
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 15px;
       background: var(--surface);
       width: 100%;
     }
@@ -1542,10 +1684,10 @@
 
     /* Divider */
     .form-section-title {
-      margin: 18px 0 10px;
+      margin: 20px 0 12px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
       display: flex;
@@ -1590,13 +1732,13 @@
       position: fixed;
       top: 16px;
       right: 16px;
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(31, 29, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(31, 29, 26, 0.7);
       color: #fff;
-      font-size: 22px;
+      font-size: 26px;
       display: grid;
       place-items: center;
     }
@@ -1606,11 +1748,11 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
-      font-size: 12px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -1640,22 +1782,30 @@
   <main class="container">
     <div class="admin-banner" id="adminBanner" hidden>
       <div class="admin-banner-text">
-        <span>已进入<strong>管理员模式</strong>：可查看 <code>item_private</code>（内部价格 / 渠道 / 备注），并可编辑图文或导出公开 <code>data.json</code> 上传至 GitHub。</span>
+        <span>已进入<strong>管理员模式</strong>，可查看价格、编辑藏品和生成分享链接。</span>
       </div>
       <div class="admin-banner-actions">
-        <button type="button" class="btn btn-accent btn-sm" id="btnExportJson">导出 data.json</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnOpenShareModal">生成分享链接</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnExitAdmin">退出管理</button>
       </div>
+    </div>
+
+    <div class="share-banner" id="shareBanner" hidden>
+      <div>
+        <span class="share-banner-title" id="shareBannerTitle">精选分享视图</span>
+        <span class="share-banner-meta" id="shareBannerMeta"></span>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnExitShareView">查看全部藏品</button>
     </div>
 
     <section class="controls-panel" aria-label="检索与分级筛选">
       <div class="search-row">
         <div class="search-box">
-          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
-          <input type="text" id="searchInput" class="search-input" placeholder="搜索名称、类别、年代、尺寸、拍卖纪录、著录或标签…">
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索名称、类别、年代、尺寸或标签…">
           <button type="button" class="search-clear" id="btnClearSearch" hidden aria-label="清空搜索">×</button>
         </div>
         <div class="result-meta" id="resultCount">共 2 件藏品</div>
@@ -1667,8 +1817,8 @@
         <div class="tag-chips" id="tagFilterBar"></div>
         <div class="filter-bar-actions">
           <div class="logic-switch" id="logicSwitch" hidden aria-label="多标签筛选模式">
-            <button type="button" class="logic-btn active" data-logic="AND">交集 (同时包含)</button>
-            <button type="button" class="logic-btn" data-logic="OR">并集 (任一匹配)</button>
+            <button type="button" class="logic-btn active" data-logic="AND">交集</button>
+            <button type="button" class="logic-btn" data-logic="OR">并集</button>
           </div>
           <button type="button" class="clear-filters-btn" id="btnClearFilters" hidden>重置筛选</button>
         </div>
@@ -1690,54 +1840,79 @@
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (simplified for senior users) -->
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="modal-sheet narrow">
       <div class="modal-header">
-        <h2 class="modal-title" id="loginModalTitle">管理员验证（原型演示）</h2>
+        <h2 class="modal-title" id="loginModalTitle">管理员登录</h2>
         <button type="button" class="icon-btn" data-close="loginModal" aria-label="关闭登录窗">×</button>
       </div>
       <form id="loginForm">
         <div class="modal-body">
-          <p style="margin:0 0 14px;font-size:13px;color:var(--ink-secondary);">
-            进入管理员模式后可查看内部价格与备注，并可新增、编辑藏品、拍卖纪录、著录、上传图片及导出 <code>data.json</code>。
-          </p>
           <div class="field">
-            <label for="adminPassInput">演示口令</label>
-            <input type="password" id="adminPassInput" placeholder="请输入演示口令" autocomplete="off">
-            <span class="field-hint">原型演示口令：<strong>demo1234</strong>（公开仓库下仅供演示切换视图，请勿放入真实机密）</span>
+            <label for="adminPassInput">密码</label>
+            <input type="password" id="adminPassInput" inputmode="numeric" placeholder="请输入密码" autocomplete="off">
+            <span class="field-hint">演示密码：<strong>1234</strong></span>
             <span class="field-error" id="loginError" hidden></span>
           </div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close="loginModal">取消</button>
-          <button type="submit" class="btn btn-accent">进入管理员模式</button>
+          <button type="submit" class="btn btn-accent">登录</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Export data.json Modal -->
-  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
-    <div class="modal-sheet">
+  <!-- Share Scope & Single-Item Modal -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-sheet narrow">
       <div class="modal-header">
-        <h2 class="modal-title" id="exportModalTitle">导出公开 data.json（用于 GitHub 暂存）</h2>
-        <button type="button" class="icon-btn" data-close="exportModal" aria-label="关闭导出窗">×</button>
+        <h2 class="modal-title" id="shareModalTitle">生成分享链接</h2>
+        <button type="button" class="icon-btn" data-close="shareModal" aria-label="关闭分享窗">×</button>
       </div>
       <div class="modal-body">
-        <div class="callout callout-safe">
-          <strong>安全提示：</strong>导出的 <code>data.json</code> <strong>仅包含公开藏品信息</strong>，已自动排除 <code>item_private</code>（内部价格、购入渠道、内部备注）。将它与 <code>images/</code> 文件夹一起上传到 GitHub 仓库根目录并提交后，页面打开时会自动读取 <code>./data.json</code>。
+        <div class="field" id="shareScopeSection">
+          <label>选择分享范围</label>
+          <div class="scope-tabs" id="shareScopeTabs">
+            <button type="button" class="scope-tab active" data-scope="all">全部藏品</button>
+            <button type="button" class="scope-tab" data-scope="cat">按类别</button>
+            <button type="button" class="scope-tab" data-scope="ids">勾选藏品</button>
+            <button type="button" class="scope-tab" data-scope="item">单件分享</button>
+          </div>
         </div>
-        <div class="callout callout-warn" id="exportBase64Warn" hidden>
-          <strong>体积提醒：</strong>检测到当前数据中包含浏览器本地上传的 Base64 图片。为避免 <code>data.json</code> 过大影响微信加载，建议把图片放入仓库 <code>images/</code> 目录，并在编辑藏品时填写相对路径（例如 <code>images/yuwang.jpg</code>）。
+
+        <div class="field" id="shareCatWrap" hidden style="margin-bottom:12px;">
+          <label for="shareCatSelect">选择类别</label>
+          <select id="shareCatSelect"></select>
         </div>
-        <textarea id="exportJsonText" class="json-export-box" readonly aria-label="导出的 JSON 内容"></textarea>
-        <div class="field-hint" id="exportStatusHint" style="margin-top:8px;"></div>
+
+        <div class="field" id="shareIdsWrap" hidden style="margin-bottom:12px;">
+          <label>勾选要分享的藏品</label>
+          <div class="share-check-list" id="shareCheckList"></div>
+          <span class="field-error" id="shareScopeError" hidden>请至少勾选 1 件藏品</span>
+        </div>
+
+        <div class="field" id="shareSingleWrap" hidden style="margin-bottom:12px;">
+          <label for="shareSingleSelect">选择单个藏品</label>
+          <select id="shareSingleSelect"></select>
+        </div>
+
+        <div class="field" id="shareTitleWrap" style="margin-bottom:12px;">
+          <label for="shareTitleInput">分享标题（选填）</label>
+          <input type="text" id="shareTitleInput" placeholder="例如：海昌博物馆 · 精选推荐">
+        </div>
+
+        <div class="field">
+          <label for="shareLinkOutput">分享链接</label>
+          <input type="text" id="shareLinkOutput" class="share-link-box" readonly>
+          <div class="field-hint" id="shareStatusHint" style="margin-top:4px;"></div>
+        </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-close="exportModal">关闭</button>
-        <button type="button" class="btn btn-secondary" id="btnCopyJson">复制 JSON</button>
-        <button type="button" class="btn btn-primary" id="btnDownloadJson">下载 data.json</button>
+        <button type="button" class="btn btn-secondary" data-close="shareModal">关闭</button>
+        <button type="button" class="btn btn-secondary" id="btnPreviewShare">预览效果</button>
+        <button type="button" class="btn btn-primary" id="btnCopyShareLink">复制链接</button>
       </div>
     </div>
   </div>
@@ -1752,15 +1927,15 @@
       <form id="itemForm">
         <div class="modal-body">
           <div class="field" style="margin-bottom:14px;">
-            <label>藏品图片（支持相对路径 / 上传自动压缩）</label>
+            <label>藏品图片</label>
             <div class="upload-zone" id="uploadZone">
               <input type="file" id="imageFileInput" accept="image/*" multiple>
               <button type="button" class="btn btn-secondary btn-sm" id="btnPickImages">选择 / 拍摄图片</button>
               <div class="field-hint" style="margin-top:6px;">
-                上传本地图片将自动等比缩放（宽度 ≤ 1200px）并压缩为 WebP；若配合 GitHub <code>data.json</code> 使用，推荐直接填入仓库相对路径。
+                支持多图上传（自动压缩），也可填入图片路径。
               </div>
               <div class="path-add-row">
-                <input type="text" id="imagePathInput" placeholder="填入相对路径或图片链接，如 images/yuwang.jpg">
+                <input type="text" id="imagePathInput" placeholder="例如：images/yuwang.jpg">
                 <button type="button" class="btn btn-secondary btn-sm" id="btnAddImagePath">添加路径</button>
               </div>
               <div class="upload-preview-list" id="uploadPreviewList"></div>
@@ -1775,7 +1950,7 @@
             </div>
             <div class="field">
               <label for="fCategory">藏品类别 *</label>
-              <input type="text" id="fCategory" placeholder="例如：陶瓷、罗汉松、黄花梨、紫砂壶" required>
+              <input type="text" id="fCategory" placeholder="例如：陶瓷、罗汉松" required>
               <div class="quick-tags-row" id="quickCategoryRow"></div>
             </div>
           </div>
@@ -1798,7 +1973,7 @@
             </div>
 
             <div class="field">
-              <label for="tagInlineInput">细分标签 Tags</label>
+              <label for="tagInlineInput">细分标签</label>
               <div class="tag-editor-wrap" id="tagEditorWrap">
                 <input type="text" id="tagInlineInput" class="tag-inline-input" placeholder="输入标签后按回车添加">
               </div>
@@ -1807,7 +1982,7 @@
 
             <div class="field">
               <label for="fDesc">详细介绍</label>
-              <textarea id="fDesc" placeholder="输入藏品题识、钤印、工艺或背景说明…"></textarea>
+              <textarea id="fDesc" placeholder="输入藏品题识、钤印或背景说明…"></textarea>
             </div>
           </div>
 
@@ -1830,21 +2005,21 @@
           <div id="historyEditorList"></div>
 
           <div class="form-section-title private">
-            <span>私密档案（仅管理员可见 ）</span>
+            <span>私密档案（仅管理员可见）</span>
           </div>
           <div class="form-grid two-col">
             <div class="field">
               <label for="fPrice">内部估价 / 购入价</label>
-              <input type="text" id="fPrice" placeholder="仅管理员可见，例如：¥ —">
+              <input type="text" id="fPrice" placeholder="仅管理员可见">
             </div>
             <div class="field">
               <label for="fSource">购入来源 / 渠道</label>
-              <input type="text" id="fSource" placeholder="仅管理员可见，留空表示未录入">
+              <input type="text" id="fSource" placeholder="仅管理员可见">
             </div>
           </div>
           <div class="field" style="margin-top:12px;">
             <label for="fNotes">内部备注</label>
-            <textarea id="fNotes" style="min-height:68px;" placeholder="例如：品相记录、证书编号、保管位置…"></textarea>
+            <textarea id="fNotes" style="min-height:76px;" placeholder="例如：品相记录、证书编号、保管位置…"></textarea>
           </div>
         </div>
 
@@ -1865,7 +2040,7 @@
         <button type="button" class="icon-btn" data-close="confirmModal" aria-label="取消删除">×</button>
       </div>
       <div class="modal-body">
-        <p style="margin:0;font-size:14px;color:var(--ink-secondary);" id="confirmModalText"></p>
+        <p style="margin:0;font-size:16px;color:var(--ink-secondary);" id="confirmModalText"></p>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-close="confirmModal">取消</button>
@@ -1886,10 +2061,14 @@
       'use strict';
 
       const STORAGE_KEY = 'cangpinzhi_items_v3';
-      const DEMO_PASSCODE = 'demo1234';
+      const LIKES_STORAGE_KEY = 'cangpinzhi_likes_v1';
+      const DEMO_PASSCODE = '1234';
       const DEFAULT_CATEGORIES = ['陶瓷', '罗汉松'];
       const FORM_CATEGORY_SUGGESTIONS = ['陶瓷', '罗汉松', '黄花梨', '紫砂壶'];
       const SUGGESTED_TAGS = ['王大凡', '瓷板画', '粉彩', '人物画', '海岛', '罗汉松', '盆景', '珠山八友', '山水', '花鸟'];
+
+      const HEART_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`;
+      const SHARE_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`;
 
       const INITIAL_ITEMS = [
         {
@@ -1955,11 +2134,14 @@
       let state = {
         items: loadItems(),
         privateMap: loadPrivateMap(),
+        likes: loadLikes(),
         isAdmin: false,
         searchQuery: '',
         selectedCategory: '',
         selectedTags: [],
         tagLogic: 'AND',
+        shareView: null,
+        shareDraftScope: 'all',
         activeItemId: null,
         activeImageIndex: 0,
         editingItemId: null,
@@ -1992,6 +2174,53 @@
         return JSON.parse(JSON.stringify(INITIAL_PRIVATE));
       }
 
+      function loadLikes() {
+        try {
+          const raw = localStorage.getItem(LIKES_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return {
+                counts: parsed.counts && typeof parsed.counts === 'object' ? parsed.counts : {},
+                likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : []
+              };
+            }
+          }
+        } catch (e) {}
+        return { counts: {}, likedIds: [] };
+      }
+
+      function persistLikes() {
+        try {
+          localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify(state.likes));
+        } catch (e) {}
+      }
+
+      function isItemLiked(itemId) {
+        return state.likes.likedIds.includes(itemId);
+      }
+
+      function getLikeCount(itemId) {
+        return Number(state.likes.counts[itemId] || 0);
+      }
+
+      function toggleLike(itemId) {
+        const idx = state.likes.likedIds.indexOf(itemId);
+        const current = getLikeCount(itemId);
+        if (idx >= 0) {
+          state.likes.likedIds.splice(idx, 1);
+          state.likes.counts[itemId] = Math.max(0, current - 1);
+        } else {
+          state.likes.likedIds.push(itemId);
+          state.likes.counts[itemId] = current + 1;
+        }
+        persistLikes();
+        renderGrid();
+        if (document.getElementById('detailModal').classList.contains('open') && state.activeItemId === itemId) {
+          renderDetailContent();
+        }
+      }
+
       function persistData() {
         try {
           localStorage.setItem(STORAGE_KEY + '_public', JSON.stringify(state.items));
@@ -1999,7 +2228,6 @@
         } catch (e) {}
       }
 
-      // Normalize image items when loaded from external data.json (supports string paths or objects)
       function normalizeImageList(rawImages) {
         if (!Array.isArray(rawImages)) return [];
         return rawImages.map(img => {
@@ -2009,7 +2237,28 @@
         }).filter(Boolean);
       }
 
-      // Route A: Auto-load ./data.json from GitHub Pages with cache-busting timestamp
+      function parseShareParamsFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const itemParam = (params.get('item') || '').trim();
+          const idsParam = (params.get('ids') || '').trim();
+          const catParam = (params.get('cat') || '').trim();
+          const titleParam = (params.get('title') || '').trim();
+
+          if (itemParam) {
+            state.shareView = { type: 'item', itemId: itemParam, title: titleParam };
+          } else if (idsParam) {
+            const ids = idsParam.split(',').map(s => s.trim()).filter(Boolean);
+            if (ids.length > 0) {
+              state.shareView = { type: 'ids', ids, title: titleParam };
+            }
+          } else if (catParam) {
+            state.shareView = { type: 'cat', cat: catParam, title: titleParam };
+            state.selectedCategory = catParam;
+          }
+        } catch (e) {}
+      }
+
       async function loadFromDataJson() {
         try {
           const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -2026,32 +2275,12 @@
             history: Array.isArray(item.history) ? item.history : []
           }));
           renderAll();
-        } catch (e) {
-          // Silently fall back to localStorage / INITIAL_ITEMS when running offline or before data.json is uploaded
-        }
-      }
-
-      // Export strictly public items (never privateMap!)
-      function buildPublicExportPayload() {
-        return state.items.map(item => ({
-          id: item.id,
-          name: item.name || '',
-          category: item.category || '',
-          year: item.year || '',
-          author: item.author || '',
-          size: item.size || '',
-          images: (item.images || []).map(img => ({ src: typeof img === 'string' ? img : img.src })),
-          description: item.description || '',
-          auctionRecords: (item.auctionRecords || []).map(a => ({
-            date: a.date || '',
-            house: a.house || '',
-            price: a.price || ''
-          })),
-          publications: (item.publications || []).map(p => ({ title: p.title || '' })),
-          history: (item.history || []).map(h => ({ period: h.period || '', note: h.note || '' })),
-          tags: [...(item.tags || [])],
-          createdAt: item.createdAt || ''
-        }));
+          if (state.shareView && state.shareView.type === 'item' && !document.getElementById('detailModal').classList.contains('open')) {
+            if (state.items.some(i => i.id === state.shareView.itemId)) {
+              openDetail(state.shareView.itemId);
+            }
+          }
+        } catch (e) {}
       }
 
       function esc(str) {
@@ -2068,6 +2297,21 @@
         if (bytes < 1024) return bytes + ' B';
         if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function getBaseItems() {
+        if (!state.shareView) return state.items;
+        if (state.shareView.type === 'item') {
+          return state.items.filter(i => i.id === state.shareView.itemId);
+        }
+        if (state.shareView.type === 'ids') {
+          const idSet = new Set(state.shareView.ids || []);
+          return state.items.filter(i => idSet.has(i.id));
+        }
+        if (state.shareView.type === 'cat') {
+          return state.items.filter(i => (i.category || '') === state.shareView.cat);
+        }
+        return state.items;
       }
 
       function getAllCategories() {
@@ -2087,12 +2331,33 @@
         return list;
       }
 
+      function getVisibleCategories() {
+        const base = getBaseItems();
+        const seen = new Set();
+        const list = [];
+        if (!state.shareView) {
+          DEFAULT_CATEGORIES.forEach(c => {
+            seen.add(c);
+            list.push(c);
+          });
+        }
+        base.forEach(item => {
+          const cat = String(item.category || '').trim();
+          if (cat && !seen.has(cat)) {
+            seen.add(cat);
+            list.push(cat);
+          }
+        });
+        return list;
+      }
+
       function getTagsForCurrentCategory() {
         const seen = new Set();
         const tags = [];
+        const base = getBaseItems();
         const sourceItems = state.selectedCategory
-          ? state.items.filter(i => (i.category || '') === state.selectedCategory)
-          : state.items;
+          ? base.filter(i => (i.category || '') === state.selectedCategory)
+          : base;
         sourceItems.forEach(item => {
           (item.tags || []).forEach(t => {
             const clean = String(t).trim();
@@ -2107,7 +2372,8 @@
 
       function getFilteredItems() {
         const q = state.searchQuery.trim().toLowerCase();
-        return state.items.filter(item => {
+        const base = getBaseItems();
+        return base.filter(item => {
           if (state.selectedCategory && (item.category || '') !== state.selectedCategory) {
             return false;
           }
@@ -2215,13 +2481,33 @@
         }
       }
 
+      function renderShareBanner() {
+        const banner = document.getElementById('shareBanner');
+        const titleEl = document.getElementById('shareBannerTitle');
+        const metaEl = document.getElementById('shareBannerMeta');
+        if (!state.shareView) {
+          banner.hidden = true;
+          return;
+        }
+        banner.hidden = false;
+        const base = getBaseItems();
+        let defaultTitle = '精选分享视图';
+        if (state.shareView.type === 'item') defaultTitle = '单件藏品分享';
+        else if (state.shareView.type === 'cat') defaultTitle = `${state.shareView.cat} · 专题分享`;
+        titleEl.textContent = state.shareView.title || defaultTitle;
+        metaEl.textContent = `· 共 ${base.length} 件`;
+      }
+
       function renderFilterBars() {
         const catBar = document.getElementById('categoryFilterBar');
         const tagBar = document.getElementById('tagFilterBar');
         const logicSwitch = document.getElementById('logicSwitch');
         const clearBtn = document.getElementById('btnClearFilters');
 
-        const categories = getAllCategories();
+        const categories = getVisibleCategories();
+        if (state.selectedCategory && !categories.includes(state.selectedCategory)) {
+          state.selectedCategory = '';
+        }
         let catHtml = `<button type="button" class="cat-chip ${state.selectedCategory === '' ? 'active' : ''}" data-cat="">全部</button>`;
         categories.forEach(cat => {
           const active = state.selectedCategory === cat;
@@ -2255,12 +2541,12 @@
 
       function renderPlaceholderHTML(item) {
         const note = item.expectedImageNote
-          ? (state.isAdmin ? `点击「编辑」上传原图或填入 images/ 相对路径` : '待管理员上传藏品高清图片')
-          : (state.isAdmin ? '点击「编辑」上传图片或填入相对路径' : '暂无藏品图片');
+          ? (state.isAdmin ? '点击「编辑」上传图片' : '暂无藏品图片')
+          : (state.isAdmin ? '点击「编辑」上传图片' : '暂无藏品图片');
         return `
           <div class="media-placeholder">
             <div class="media-placeholder-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <rect x="3" y="3" width="18" height="18" rx="2"></rect>
                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                 <path d="M21 15l-5-5L5 21"></path>
@@ -2283,8 +2569,8 @@
           grid.innerHTML = `
             <div class="empty-state">
               <h3>未找到匹配的藏品</h3>
-              <p>${state.items.length === 0 ? '当前暂无藏品，请切换至管理员模式录入第一件藏品。' : '请尝试切换藏品类别、调整搜索关键词或取消部分标签筛选。'}</p>
-              ${state.items.length > 0 ? '<button type="button" class="btn btn-secondary btn-sm" id="btnEmptyReset">清空筛选条件</button>' : ''}
+              <p>${state.items.length === 0 ? '当前暂无藏品，请先登录管理员模式添加藏品。' : '请尝试切换类别、清空搜索或重置筛选。'}</p>
+              ${state.items.length > 0 ? '<button type="button" class="btn btn-secondary btn-sm" id="btnEmptyReset">清空筛选</button>' : ''}
             </div>
           `;
           const resetBtn = document.getElementById('btnEmptyReset');
@@ -2300,6 +2586,8 @@
           const priv = state.privateMap[item.id] || {};
           const visibleTags = (item.tags || []).slice(0, 3);
           const extraTagCount = (item.tags || []).length - visibleTags.length;
+          const liked = isItemLiked(item.id);
+          const likeCount = getLikeCount(item.id);
 
           return `
             <article class="item-card" tabindex="0" role="button" data-item-id="${esc(item.id)}" aria-label="查看 ${esc(item.name)} 详情">
@@ -2326,6 +2614,16 @@
                     <span class="card-private-val">${priv.price ? esc(priv.price) : '未录入'}</span>
                   </div>
                 ` : ''}
+                <div class="card-foot-row">
+                  <button type="button" class="card-action-btn ${liked ? 'is-liked' : ''}" data-like-id="${esc(item.id)}" aria-label="${liked ? '取消点赞' : '点赞'} ${esc(item.name)}">
+                    ${HEART_SVG}
+                    <span>${likeCount > 0 ? likeCount : '点赞'}</span>
+                  </button>
+                  <button type="button" class="card-action-btn" data-share-id="${esc(item.id)}" aria-label="分享 ${esc(item.name)}">
+                    ${SHARE_SVG}
+                    <span>分享</span>
+                  </button>
+                </div>
               </div>
             </article>
           `;
@@ -2334,6 +2632,7 @@
 
       function renderAll() {
         renderRoleUI();
+        renderShareBanner();
         renderFilterBars();
         renderGrid();
       }
@@ -2371,6 +2670,8 @@
         const priv = state.privateMap[item.id] || {};
         const auctions = item.auctionRecords || [];
         const pubs = item.publications || [];
+        const liked = isItemLiked(item.id);
+        const likeCount = getLikeCount(item.id);
 
         let galleryHtml = '';
         if (hasImages) {
@@ -2391,11 +2692,7 @@
                 `).join('')}
               </div>
             ` : ''}
-            ${currentImg.compressedBytes ? `
-              <div class="field-hint" style="margin-top:8px;">
-                已前端压缩：${esc(currentImg.width)}×${esc(currentImg.height)}px · ${esc(formatBytes(currentImg.originalBytes))} → ${esc(formatBytes(currentImg.compressedBytes))}（点击图片可放大查看细节）
-              </div>
-            ` : `<div class="field-hint" style="margin-top:8px;">点击图片可全屏放大查看细节</div>`}
+            <div class="field-hint" style="margin-top:8px;">点击图片可放大查看细节</div>
           `;
         } else {
           galleryHtml = `
@@ -2404,7 +2701,7 @@
             </div>
             ${state.isAdmin ? `
               <div style="margin-top:10px;text-align:center;">
-                <button type="button" class="btn btn-secondary btn-sm" id="btnQuickUploadFromDetail">上传图片 / 填入相对路径</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnQuickUploadFromDetail">上传藏品图片</button>
               </div>
             ` : ''}
           `;
@@ -2444,13 +2741,12 @@
           ? `
             <div class="private-box">
               <div class="private-box-head">
-                <span class="private-badge">仅管理员可见档案</span>
-                <span class="private-table-tag">item_private</span>
+                <span class="private-badge">仅管理员可见</span>
               </div>
               <div class="private-grid">
                 <div class="private-field">
                   <div class="private-field-label">内部估价 / 购入价</div>
-                  <div class="private-field-val ${priv.price ? '' : 'is-empty'}">${priv.price ? esc(priv.price) : '未录入（点击下方编辑）'}</div>
+                  <div class="private-field-val ${priv.price ? '' : 'is-empty'}">${priv.price ? esc(priv.price) : '未录入'}</div>
                 </div>
                 <div class="private-field">
                   <div class="private-field-label">购入来源 / 渠道</div>
@@ -2465,7 +2761,7 @@
           `
           : `
             <div class="visitor-lock-note">
-              <span>内部价格、购入渠道与内部备注已隐藏（仅管理员登录后可见）。</span>
+              <span>价格与备注仅管理员登录后可见</span>
               <button type="button" class="btn btn-secondary btn-sm" id="btnDetailToAdmin">管理员登录</button>
             </div>
           `;
@@ -2519,14 +2815,37 @@
           </div>
         `;
 
+        const likeBtnHtml = `
+          <button type="button" class="btn btn-like btn-sm ${liked ? 'is-liked' : ''}" id="btnDetailLike">
+            ${HEART_SVG}
+            <span>${liked ? '已赞' : '点赞'}${likeCount > 0 ? ' ' + likeCount : ''}</span>
+          </button>
+        `;
+        const shareBtnHtml = `
+          <button type="button" class="btn btn-secondary btn-sm" id="btnDetailShare">
+            ${SHARE_SVG}
+            <span>分享</span>
+          </button>
+        `;
+
         if (state.isAdmin) {
           footer.innerHTML = `
-            <button type="button" class="btn btn-danger-outline" id="btnDeleteItem" style="margin-right:auto;">删除藏品</button>
-            <button type="button" class="btn btn-secondary" data-close="detailModal">关闭</button>
-            <button type="button" class="btn btn-primary" id="btnEditItem">编辑藏品</button>
+            <div style="display:flex;align-items:center;gap:6px;margin-right:auto;flex-wrap:wrap;">
+              ${likeBtnHtml}
+              ${shareBtnHtml}
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btnDeleteItem">删除</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-close="detailModal">关闭</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnEditItem">编辑</button>
           `;
         } else {
-          footer.innerHTML = `<button type="button" class="btn btn-secondary" data-close="detailModal">关闭</button>`;
+          footer.innerHTML = `
+            <div style="display:flex;align-items:center;gap:6px;margin-right:auto;flex-wrap:wrap;">
+              ${likeBtnHtml}
+              ${shareBtnHtml}
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-close="detailModal">关闭</button>
+          `;
         }
 
         const mainImg = document.getElementById('detailMainImg');
@@ -2564,6 +2883,9 @@
           });
         });
 
+        document.getElementById('btnDetailLike').addEventListener('click', () => toggleLike(item.id));
+        document.getElementById('btnDetailShare').addEventListener('click', () => openShareModal('item', item.id));
+
         const detailToAdmin = document.getElementById('btnDetailToAdmin');
         if (detailToAdmin) {
           detailToAdmin.addEventListener('click', () => openLoginModal());
@@ -2585,10 +2907,92 @@
         const deleteBtn = document.getElementById('btnDeleteItem');
         if (deleteBtn) {
           deleteBtn.addEventListener('click', () => {
-            document.getElementById('confirmModalText').textContent = `确定要删除「${item.name}」及其私密档案记录吗？此操作无法撤销。`;
+            document.getElementById('confirmModalText').textContent = `确定要删除「${item.name}」吗？此操作无法撤销。`;
             openModal('confirmModal');
           });
         }
+      }
+
+      // Share Modal logic
+      function openShareModal(initialScope, targetItemId) {
+        state.shareDraftScope = initialScope || 'all';
+        document.getElementById('shareScopeError').hidden = true;
+        document.getElementById('shareTitleInput').value = '';
+        document.getElementById('shareStatusHint').textContent = '';
+
+        const catSelect = document.getElementById('shareCatSelect');
+        const categories = getAllCategories();
+        catSelect.innerHTML = categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        if (state.selectedCategory && categories.includes(state.selectedCategory)) {
+          catSelect.value = state.selectedCategory;
+        }
+
+        const singleSelect = document.getElementById('shareSingleSelect');
+        singleSelect.innerHTML = state.items.map(i => `<option value="${esc(i.id)}">${esc(i.name)}${i.year ? '（' + esc(i.year) + '）' : ''}</option>`).join('');
+        if (targetItemId && state.items.some(i => i.id === targetItemId)) {
+          singleSelect.value = targetItemId;
+        }
+
+        const checkList = document.getElementById('shareCheckList');
+        checkList.innerHTML = state.items.map(i => `
+          <label class="share-check-item">
+            <input type="checkbox" value="${esc(i.id)}" checked>
+            <span>${esc(i.name)}</span>
+            <span class="share-check-meta">${esc(i.category || '')}${i.year ? ' · ' + esc(i.year) : ''}</span>
+          </label>
+        `).join('');
+
+        updateShareModalUI();
+        openModal('shareModal');
+      }
+
+      function getCurrentShareDraftParams() {
+        const params = new URLSearchParams();
+        const title = document.getElementById('shareTitleInput').value.trim();
+        const scope = state.shareDraftScope;
+
+        if (scope === 'cat') {
+          const cat = document.getElementById('shareCatSelect').value;
+          if (cat) params.set('cat', cat);
+        } else if (scope === 'ids') {
+          const checked = Array.from(document.querySelectorAll('#shareCheckList input[type="checkbox"]:checked')).map(el => el.value);
+          if (checked.length === 0) return { error: '请至少勾选 1 件藏品' };
+          params.set('ids', checked.join(','));
+        } else if (scope === 'item') {
+          const id = document.getElementById('shareSingleSelect').value;
+          if (id) params.set('item', id);
+        }
+        if (title) params.set('title', title);
+
+        return { params, scope, title };
+      }
+
+      function updateShareLinkPreview() {
+        const err = document.getElementById('shareScopeError');
+        const out = document.getElementById('shareLinkOutput');
+        const res = getCurrentShareDraftParams();
+        if (res.error) {
+          err.textContent = res.error;
+          err.hidden = false;
+          out.value = '';
+          return;
+        }
+        err.hidden = true;
+        const baseUrl = window.location.href.split('?')[0].split('#')[0];
+        const qs = res.params.toString();
+        out.value = qs ? `${baseUrl}?${qs}` : baseUrl;
+      }
+
+      function updateShareModalUI() {
+        const scope = state.shareDraftScope;
+        document.querySelectorAll('#shareScopeTabs .scope-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.scope === scope);
+        });
+        document.getElementById('shareCatWrap').hidden = scope !== 'cat';
+        document.getElementById('shareIdsWrap').hidden = scope !== 'ids';
+        document.getElementById('shareSingleWrap').hidden = scope !== 'item';
+        document.getElementById('shareTitleWrap').hidden = scope === 'item';
+        updateShareLinkPreview();
       }
 
       function openLightbox(src) {
@@ -2612,18 +3016,6 @@
         err.textContent = '';
         openModal('loginModal');
         setTimeout(() => document.getElementById('adminPassInput').focus(), 80);
-      }
-
-      function openExportModal() {
-        const payload = buildPublicExportPayload();
-        const jsonText = JSON.stringify(payload, null, 2);
-        const hasBase64 = payload.some(item =>
-          (item.images || []).some(img => String(img.src || '').startsWith('data:'))
-        );
-        document.getElementById('exportJsonText').value = jsonText;
-        document.getElementById('exportBase64Warn').hidden = !hasBase64;
-        document.getElementById('exportStatusHint').textContent = `共导出 ${payload.length} 件公开藏品，不包含任何私密档案字段。`;
-        openModal('exportModal');
       }
 
       function renderQuickCategoryChips() {
@@ -2704,7 +3096,7 @@
           const isData = String(img.src || '').startsWith('data:');
           const metaText = img.compressedBytes
             ? `${esc(formatBytes(img.originalBytes))} → <strong>${esc(formatBytes(img.compressedBytes))}</strong>`
-            : (isData ? '本地图片 (Base64)' : esc(img.src));
+            : (isData ? '已选图片' : esc(img.src));
           return `
             <div class="upload-preview-item">
               <img src="${esc(img.src)}" alt="">
@@ -2765,15 +3157,15 @@
       function renderAuctionEditor() {
         const container = document.getElementById('auctionEditorList');
         if (state.draftAuctions.length === 0) {
-          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无拍卖纪录，可点击上方「+ 添加纪录」。</div>`;
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无拍卖纪录，可点「+ 添加纪录」。</div>`;
           return;
         }
         container.innerHTML = state.draftAuctions.map((row, idx) => `
           <div class="auction-row" data-auc-idx="${idx}">
-            <input type="text" class="editor-input" placeholder="年份(如2011年)" value="${esc(row.date || '')}" data-auc-field="date">
+            <input type="text" class="editor-input" placeholder="年份" value="${esc(row.date || '')}" data-auc-field="date">
             <input type="text" class="editor-input auc-house-input" placeholder="拍卖行/专场" value="${esc(row.house || '')}" data-auc-field="house">
             <input type="text" class="editor-input" placeholder="成交价" value="${esc(row.price || '')}" data-auc-field="price">
-            <button type="button" class="icon-btn" data-remove-auc="${idx}" aria-label="删除此拍卖纪录" style="width:30px;height:30px;font-size:15px;">×</button>
+            <button type="button" class="icon-btn" data-remove-auc="${idx}" aria-label="删除此拍卖纪录" style="width:36px;height:36px;font-size:18px;">×</button>
           </div>
         `).join('');
 
@@ -2795,13 +3187,13 @@
       function renderPubEditor() {
         const container = document.getElementById('pubEditorList');
         if (state.draftPubs.length === 0) {
-          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无著录，可点击上方「+ 添加著录」。</div>`;
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无著录，可点「+ 添加著录」。</div>`;
           return;
         }
         container.innerHTML = state.draftPubs.map((row, idx) => `
           <div class="pub-row" data-pub-idx="${idx}">
             <input type="text" class="editor-input" placeholder="例如：《中国盆景赏石》" value="${esc(row.title || '')}" data-pub-field="title">
-            <button type="button" class="icon-btn" data-remove-pub="${idx}" aria-label="删除此著录" style="width:30px;height:30px;font-size:15px;">×</button>
+            <button type="button" class="icon-btn" data-remove-pub="${idx}" aria-label="删除此著录" style="width:36px;height:36px;font-size:18px;">×</button>
           </div>
         `).join('');
 
@@ -2823,14 +3215,14 @@
       function renderHistoryEditor() {
         const container = document.getElementById('historyEditorList');
         if (state.draftHistory.length === 0) {
-          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无历史节点，可点击上方「+ 添加节点」。</div>`;
+          container.innerHTML = `<div class="field-hint" style="margin-bottom:8px;">暂无历史节点，可点「+ 添加节点」。</div>`;
           return;
         }
         container.innerHTML = state.draftHistory.map((row, idx) => `
           <div class="history-row" data-hist-idx="${idx}">
             <input type="text" class="editor-input hist-period-input" placeholder="年份/时期" value="${esc(row.period || '')}" data-hist-field="period">
             <input type="text" class="editor-input" placeholder="历史/传承说明" value="${esc(row.note || '')}" data-hist-field="note">
-            <button type="button" class="icon-btn" data-remove-hist="${idx}" aria-label="删除此节点" style="width:30px;height:30px;font-size:15px;">×</button>
+            <button type="button" class="icon-btn" data-remove-hist="${idx}" aria-label="删除此节点" style="width:36px;height:36px;font-size:18px;">×</button>
           </div>
         `).join('');
 
@@ -2870,41 +3262,72 @@
         }
       });
 
-      document.getElementById('btnExportJson').addEventListener('click', openExportModal);
+      document.getElementById('btnOpenShareModal').addEventListener('click', () => openShareModal('all'));
 
-      document.getElementById('btnCopyJson').addEventListener('click', async () => {
-        const textarea = document.getElementById('exportJsonText');
-        const hint = document.getElementById('exportStatusHint');
+      document.getElementById('btnExitShareView').addEventListener('click', () => {
+        state.shareView = null;
+        state.selectedCategory = '';
+        state.selectedTags = [];
         try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(textarea.value);
-          } else {
-            textarea.select();
-            document.execCommand('copy');
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, '', window.location.pathname);
           }
-          hint.textContent = '已复制公开 data.json 内容，可直接粘贴到 GitHub 仓库的 data.json 文件中。';
-        } catch (e) {
-          textarea.select();
-          hint.textContent = '请手动长按或按 Ctrl+C 复制文本框内的 JSON 内容。';
+        } catch (e) {}
+        renderAll();
+      });
+
+      // Share Modal Events
+      document.getElementById('shareScopeTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.scope-tab');
+        if (!tab) return;
+        state.shareDraftScope = tab.dataset.scope;
+        updateShareModalUI();
+      });
+      document.getElementById('shareCatSelect').addEventListener('change', updateShareLinkPreview);
+      document.getElementById('shareSingleSelect').addEventListener('change', updateShareLinkPreview);
+      document.getElementById('shareTitleInput').addEventListener('input', updateShareLinkPreview);
+      document.getElementById('shareCheckList').addEventListener('change', updateShareLinkPreview);
+
+      document.getElementById('btnPreviewShare').addEventListener('click', () => {
+        const res = getCurrentShareDraftParams();
+        if (res.error) return;
+        closeModal('shareModal');
+        closeModal('detailModal');
+        state.selectedCategory = '';
+        state.selectedTags = [];
+        if (res.scope === 'all') {
+          state.shareView = null;
+        } else if (res.scope === 'cat') {
+          state.shareView = { type: 'cat', cat: document.getElementById('shareCatSelect').value, title: res.title };
+        } else if (res.scope === 'ids') {
+          const checked = Array.from(document.querySelectorAll('#shareCheckList input[type="checkbox"]:checked')).map(el => el.value);
+          state.shareView = { type: 'ids', ids: checked, title: res.title };
+        } else if (res.scope === 'item') {
+          const id = document.getElementById('shareSingleSelect').value;
+          state.shareView = { type: 'item', itemId: id, title: res.title };
+        }
+        renderAll();
+        if (res.scope === 'item') {
+          const id = document.getElementById('shareSingleSelect').value;
+          if (id) openDetail(id);
         }
       });
 
-      document.getElementById('btnDownloadJson').addEventListener('click', () => {
-        const text = document.getElementById('exportJsonText').value;
-        const hint = document.getElementById('exportStatusHint');
+      document.getElementById('btnCopyShareLink').addEventListener('click', async () => {
+        const input = document.getElementById('shareLinkOutput');
+        const hint = document.getElementById('shareStatusHint');
+        if (!input.value) return;
         try {
-          const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'data.json';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          hint.textContent = '已触发 data.json 下载（若在预览沙箱中无效，请使用「复制 JSON」按钮或在下载后的独立页面中使用）。';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(input.value);
+          } else {
+            input.select();
+            document.execCommand('copy');
+          }
+          hint.textContent = '已复制分享链接，可直接发给微信好友。';
         } catch (e) {
-          hint.textContent = '当前环境不支持直接下载，请使用「复制 JSON」按钮。';
+          input.select();
+          hint.textContent = '请长按或按 Ctrl+C 复制上方链接。';
         }
       });
 
@@ -2917,7 +3340,7 @@
         const val = document.getElementById('adminPassInput').value.trim();
         const err = document.getElementById('loginError');
         if (val !== DEMO_PASSCODE) {
-          err.textContent = '口令不正确，请输入演示口令：demo1234';
+          err.textContent = '密码不正确，请输入 1234';
           err.hidden = false;
           return;
         }
@@ -2984,11 +3407,24 @@
       document.getElementById('btnClearFilters').addEventListener('click', resetFilters);
 
       document.getElementById('collectionGrid').addEventListener('click', (e) => {
+        const likeBtn = e.target.closest('[data-like-id]');
+        if (likeBtn) {
+          e.stopPropagation();
+          toggleLike(likeBtn.dataset.likeId);
+          return;
+        }
+        const shareBtn = e.target.closest('[data-share-id]');
+        if (shareBtn) {
+          e.stopPropagation();
+          openShareModal('item', shareBtn.dataset.shareId);
+          return;
+        }
         const card = e.target.closest('.item-card');
         if (!card) return;
         openDetail(card.dataset.itemId);
       });
       document.getElementById('collectionGrid').addEventListener('keydown', (e) => {
+        if (e.target.closest('button')) return;
         if (e.key === 'Enter' || e.key === ' ') {
           const card = e.target.closest('.item-card');
           if (!card) return;
@@ -2997,7 +3433,6 @@
         }
       });
 
-      // Delegated close handler (works for both static & dynamically rendered [data-close] buttons)
       document.addEventListener('click', (e) => {
         const closeBtn = e.target.closest('[data-close]');
         if (closeBtn) {
@@ -3019,7 +3454,6 @@
         e.currentTarget.classList.toggle('zoomed');
       });
 
-      // Image upload & relative path events
       document.getElementById('btnPickImages').addEventListener('click', () => {
         document.getElementById('imageFileInput').click();
       });
@@ -3029,7 +3463,7 @@
         const path = input.value.trim();
         const err = document.getElementById('uploadError');
         if (!path) {
-          err.textContent = '请输入相对路径（如 images/yuwang.jpg）或图片链接';
+          err.textContent = '请输入图片路径（如 images/yuwang.jpg）';
           err.hidden = false;
           return;
         }
@@ -3054,7 +3488,7 @@
 
         const btn = document.getElementById('btnPickImages');
         btn.disabled = true;
-        btn.textContent = '正在压缩处理…';
+        btn.textContent = '正在处理…';
 
         try {
           for (const file of files) {
@@ -3193,7 +3627,7 @@
           closeLightbox();
           return;
         }
-        const openModals = ['confirmModal', 'exportModal', 'formModal', 'loginModal', 'detailModal'];
+        const openModals = ['confirmModal', 'shareModal', 'formModal', 'loginModal', 'detailModal'];
         for (const id of openModals) {
           if (document.getElementById(id).classList.contains('open')) {
             closeModal(id);
@@ -3202,7 +3636,11 @@
         }
       });
 
+      parseShareParamsFromUrl();
       renderAll();
+      if (state.shareView && state.shareView.type === 'item' && state.items.some(i => i.id === state.shareView.itemId)) {
+        openDetail(state.shareView.itemId);
+      }
       loadFromDataJson();
     })();
   </script>
